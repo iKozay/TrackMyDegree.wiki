@@ -12,7 +12,7 @@ Action items: <bullet points on what you will do, ideally linked to issues>
 ~~~
 ## Async Written Updates
 ~~~
-### Name
+- Name
 ```
 What did I work on since the last update?
 What am I planning to work on next?
@@ -35,14 +35,14 @@ Action items:
 - Document the current system of TrackMydegree (Everyone)
 ```
 ## Async Written Updates (2025-09-24)
-### Name
+- Name
 ```
 What did I work on since the last update?
 What am I planning to work on next?
 What blockers are impeding my progress?
 ```
 ## Async Written Updates (2025-09-26)
-### Name
+- Name
 ```
 What did I work on since the last update?
 What am I planning to work on next?
@@ -50,7 +50,7 @@ What blockers are impeding my progress?
 ```
 ## Meeting 02 (2025-09-27)
 ```
-Atendance: <people’s names>
+Attendance: <people’s names>
 Absent: <people’s names>
 Note taker: <rotate person>
 Notes: <bullet points>
