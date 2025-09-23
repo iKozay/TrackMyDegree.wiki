@@ -1,0 +1,37 @@
+# Iteration 1
+## Meeting 01 (2025-09-20)
+```
+Attendance: Zeiad, Jessica, Omar, Yassine, Miskat, Abdelmalek, Anh Thien, Beaudelaire, Mohamed, Sadee
+Absent: Ayaan
+Note taker: Zeiad
+Notes: 
+- Discussed the change from SmartGrocer to TrackMyDegree
+  - SmartGrocer was the last resort if no stakeholder was found. With TrackMyDegree we have one
+- Discussed the scope of TrackMyDegree and how we can work on many aspects of the project
+- Quickly went over the current system architecture
+Action items:
+- Write a more detailed proposal to consolidate project requirement with stakeholder (Zeiad)
+- Document the current system of TrackMydegree (Everyone)
+```
+## Async Written Updates (2025-09-24)
+### Name
+```
+What did I work on since the last update?
+What am I planning to work on next?
+What blockers are impeding my progress?
+```
+## Async Written Updates (2025-09-26)
+### Name
+```
+What did I work on since the last update?
+What am I planning to work on next?
+What blockers are impeding my progress?
+```
+## Meeting 02 (2025-09-27)
+```
+Atendance: <people’s names>
+Absent: <people’s names>
+Note taker: <rotate person>
+Notes: <bullet points>
+Action items: <bullet points on what you will do, ideally linked to issues>
+```
