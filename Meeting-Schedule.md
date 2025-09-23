@@ -31,14 +31,16 @@ Any other meetings including brief one-to-one or small group meetings need to be
 ## Meeting Minutes Template
 All meeting notes will be stored in the Wiki under a **"Meeting Minutes"** section using the following template: 
 
+~~~
+## Meeting ## (YYYY-MM-DD)
 ```
-<Date>
-Atendance: <people’s names>
+Attendance: <people’s names>
 Absent: <people’s names>
 Note taker: <rotate person>
 Notes: <bullet points>
 Action items: <bullet points on what you will do, ideally linked to issues>
 ```
+~~~
 
 The note taker will rotate in this order (alphabetical by last name):  
 
@@ -54,4 +56,13 @@ The note taker will rotate in this order (alphabetical by last name):
 1. Mohamed Saidi
 1. Sadee Mohammad Shadman
 
+## Async Written Update Template
+~~~
+### Name
+```
+What did I work on since the last update?
+What am I planning to work on next?
+What blockers are impeding my progress?
+```
+~~~
 
