@@ -1,3 +1,24 @@
+# Templates
+## Meeting Minutes
+~~~
+## Meeting ## (YYYY-MM-DD)
+```
+Attendance: <people’s names>
+Absent: <people’s names>
+Note taker: <rotate person>
+Notes: <bullet points>
+Action items: <bullet points on what you will do, ideally linked to issues>
+```
+~~~
+## Async Written Updates
+~~~
+### Name
+```
+What did I work on since the last update?
+What am I planning to work on next?
+What blockers are impeding my progress?
+```
+~~~
 # Iteration 1
 ## Meeting 01 (2025-09-20)
 ```
