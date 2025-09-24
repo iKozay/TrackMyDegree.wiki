@@ -35,11 +35,14 @@ Action items:
 - Document the current system of TrackMydegree (Everyone)
 ```
 ## Async Written Updates (2025-09-24)
-- Name
+- Zeiad
 ```
 What did I work on since the last update?
+- Annotated files that are part of CI/CD (PR #3)
 What am I planning to work on next?
+- Fill the CI/CD section under Architecture in the wiki
 What blockers are impeding my progress?
+- None
 ```
 ## Async Written Updates (2025-09-26)
 - Name
