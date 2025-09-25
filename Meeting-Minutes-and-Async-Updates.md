@@ -63,6 +63,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Omar
+```
+What did I work on since the last update?
+- Analyzed the scraping scripts and added their description to the wiki
+What am I planning to work on next?
+- Document the different pages in the front end
+What blockers are impeding my progress?
+- None
+```
 ## Async Written Updates (2025-09-26)
 - Name
 ```
