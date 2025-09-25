@@ -30,3 +30,53 @@ The `.json` files and the scripts do not appear to be mentioned anywhere else in
 ## Database
 ## Logging
 ## CI/CD
+This section describes the current system setup, including testing, deployment, and containerization. It also outlines potential improvements to enhance security, consistency, and automation in the workflow.
+
+1. System Testing
+- Runs tests on push and pull requests
+- Verifies exit status of the test-container
+- Cleans up resources after completion
+
+2. Deployment
+- Connects to a VPS on DigitalOcean via SSH (key-based authentication)
+- Pulls the latest version of the `main` branch
+- Runs `docker-compose up`
+
+3. Docker Compose
+- Defines containers for: 
+  - Backend tests
+  - Frontend app 
+  - Backend app 
+  - MS SQL
+  - Redis 
+
+4. Dockerfiles (Backend & Frontend)
+- Install dependencies
+- Start the application
+
+5. SQL Entrypoint Script
+- Starts SQL Server
+- Runs initialization script
+
+Areas for Improvement
+
+1. Integrate SonarCloud into CI for code quality and coverage reporting
+2. Add a build step in CI and publish images to GitHub Container Registry
+3. Reconsider test setup:
+   - Run frontend tests within the existing test-container, or
+   - Remove the test-container if redundant
+4. Improve `deploy.yml`:
+   - Replace `git pull main` with:
+     ```bash
+     docker-compose pull
+     docker-compose up -d
+     ```
+   - Or remove `deploy.yml` entirely and use a service like [Watchtower](https://github.com/containrrr/watchtower) in `docker-compose`
+5. Review network setup in `docker-compose.yml` (minimize exposed ports)
+6. Switch to Docker secrets for sensitive values
+7. Backend Dockerfile: remove line 13 (currently suppresses ESLint errors)
+8. Standardize frontend and backend Dockerfiles:
+   - Address minor inconsistencies
+   - Investigate why dependency manager was switched from `npm` to `yarn`
+9. Improve SQL entrypoint script:
+   - Pass the password securely (e.g., via secrets)
