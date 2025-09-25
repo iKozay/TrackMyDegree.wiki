@@ -44,6 +44,16 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Jessica
+```
+What did I work on since the last update?
+- Started commenting the files that are part of the Upload Transcript flow
+What am I planning to work on next?
+- Finish commenting the files that are part of the Upload Transcript flow
+- Update the Front End - Upload Transcript in the Google document Track My Degree Code Documentation
+What blockers are impeding my progress?
+- None
+```
 ## Async Written Updates (2025-09-26)
 - Name
 ```
