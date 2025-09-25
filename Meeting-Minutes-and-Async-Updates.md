@@ -59,7 +59,7 @@ What blockers are impeding my progress?
 What did I work on since the last update?
 - Started reading the section related to Course Data and how it is used.
 What am I planning to work on next?
-- Documenting the code and merge to main
+- Documenting the findings and merge to main
 What blockers are impeding my progress?
 - None
 ```
