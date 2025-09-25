@@ -54,6 +54,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Thien
+```
+What did I work on since the last update?
+- Started reading the section related to Course Data and how it is used.
+What am I planning to work on next?
+- Documenting the code and merge to main
+What blockers are impeding my progress?
+- None
+```
 ## Async Written Updates (2025-09-26)
 - Name
 ```
