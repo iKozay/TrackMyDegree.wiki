@@ -57,7 +57,7 @@ What blockers are impeding my progress?
 - Thien
 ```
 What did I work on since the last update?
-- Started reading the section related to Course Data and how it is used - issue[https://github.com/iKozay/TrackMyDegree/issues/5].
+- Started reading the section related to Course Data and how it is used - [issue](https://github.com/iKozay/TrackMyDegree/issues/5).
 What am I planning to work on next?
 - Documenting the findings and merge to main
 What blockers are impeding my progress?
