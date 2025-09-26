@@ -73,11 +73,15 @@ What blockers are impeding my progress?
 - None
 ```
 ## Async Written Updates (2025-09-26)
-- Name
+- Zeiad
 ```
 What did I work on since the last update?
+- Finished documenting CI/CD
+- Drafted project requirements documents that will be presented in next meeting. This document will be used to create the epics and user stories
 What am I planning to work on next?
+- I will pick a new component from Architecture diagram to document
 What blockers are impeding my progress?
+- None
 ```
 ## Meeting 02 (2025-09-27)
 ```
