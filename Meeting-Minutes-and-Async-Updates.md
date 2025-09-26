@@ -83,6 +83,17 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Jessica
+```
+What did I work on since the last update?
+- Finished documenting UploadTranscript
+    - Added comments in the component and related functions, as well as the tests.
+    - Updated the UploadTranscript section in the wiki
+What am I planning to work on next?
+- Will verify which sections from the Architecture need to be handled next on Sunday or Monday morning
+What blockers are impeding my progress?
+- None
+```
 ## Meeting 02 (2025-09-27)
 ```
 Attendance: <people’s names>
