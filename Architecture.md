@@ -7,6 +7,27 @@
 ### Update/Save timeline
 ### Download pdf
 ### Upload transcript
+- UploadTranscript Component ([front-end/src/pages/UploadTranscriptPage.js](https://github.com/iKozay/TrackMyDegree/blob/main/front-end/src/pages/UploadTranscriptPage.js))
+  - Handles uploading and processing of student transcript PDF files.
+  - Accepts PDF files via drag-and-drop or file selection.
+  - Utilizes the `react-pdf` library to read and parse PDF content in the browser.
+  - Uses utility functions (`extractTranscriptComponents` and `matchCoursesToTerms` of `transcriptUtils.js`) to extract structured data: academic terms, courses, degree details, and extended credit status from the uploaded PDF.
+  - Stores the processed transcript data and related information in local storage.
+  - Navigates to the [timeline page](https://github.com/iKozay/TrackMyDegree/blob/main/front-end/src/pages/TimelinePage.js) (`/timeline_change`) with the extracted data for further use.
+
+- Transcript Utilities ([front-end/src/utils/transcriptUtils.js](https://github.com/iKozay/TrackMyDegree/blob/main/front-end/src/utils/transcriptUtils.js))
+  - Provides functions to clean and parse raw transcript text.
+  - Extracts academic terms, course details (ID and credit amount), and degree information from the transcript using regular expressions from `regexUtils.js`.
+  - Groups and matches courses to their corresponding terms, and provides the total amount of credits taken within each term.
+  - Maps degree names to standardized degree IDs for consistent identification.
+ - Regex Utilities ([front-end/src/utils/regexUtils.js](https://github.com/iKozay/TrackMyDegree/blob/main/front-end/src/utils/regexUtils.js))
+    - Defines and exports regular expressions for matching transcript elements:
+      - Degree names and concentrations
+      - Course entries (including exemptions)
+      - Term headers and separators
+      - Extended credit program status
+   - Provides helper functions to apply these patterns for parsing transcript text.
+
 ## Backend
 ### Store transcript data
 ### Timeline
