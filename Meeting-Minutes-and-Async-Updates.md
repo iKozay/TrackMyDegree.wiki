@@ -114,9 +114,23 @@ What blockers are impeding my progress?
 ```
 ## Meeting 02 (2025-09-27)
 ```
-Attendance: <people’s names>
-Absent: <people’s names>
-Note taker: <rotate person>
-Notes: <bullet points>
-Action items: <bullet points on what you will do, ideally linked to issues>
+Attendance: Zeiad, Omar, Yassine, Abdelmalek, Anh Thien, Beaudelaire, Mohamed, Sadee, Ayaan
+Absent: Jessica, Miskat
+Note taker: Anh Thien
+Notes: 
+- Team members discussed about what have been done during current sprint
+  - CI/CD
+  - Scraper
+  - Course Data
+  - Timeline
+- Discussed about UI and improvement plans
+- Discussed the features suggested by the stakeholders
+- Discussed about what should be done in the next sprint
+  - Refactoring the code 
+  - Considering to implement new features
+- Which features should be refactored
+Action items:
+- Set up database, credentials, project running in order to start refactoring the current project codebase.
+- Consider a feature should be worked on along with refactoring (consider between displaying what student is missing and produce sequence)
+- Starting to refactor current code
 ```
