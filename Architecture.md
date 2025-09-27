@@ -135,6 +135,94 @@ The scripts work as follows:
 The `.json` files and the scripts do not appear to be mentioned anywhere else in the code which seems to indicate that they were only used to initially populate the database as that is how the courses are accessed in the rest of the code.
 ## Database
 ## Logging
+TrackMyDegree uses two main methods for runtime logging and error reporting:
+- **Console Logging** for basic debugging and development
+- **Sentry** for advanced error tracking, crash reporting, and performance monitoring
+
+### Frontend Sentry Integration
+
+**Initialization:**  
+
+Sentry is initialized in `front-end/src/middleware/sentry_instrument.js`:
+
+- The DSN is set in environment variables.
+
+- Initialization is imported in `src/App.js` so Sentry is active for the whole app.
+
+**Error Capture:**  
+
+Manual calls to Sentry are made for unexpected errors:
+
+```javascript
+
+try {
+
+  // ...code
+
+} catch (error) {
+
+  Sentry.captureException(error);
+
+}
+
+```
+
+Custom error classes may also capture automatically:
+
+```javascript
+
+class TimelineError extends Error {
+
+  constructor(message) {
+
+    super(message);
+
+    this.name = 'Error in Timeline Page';
+
+    Sentry.captureException(this);
+
+  }
+
+}
+
+```
+
+**Performance:**  
+
+Browser tracing is enabled, so navigation, rendering and slow component loads are tracked.
+
+
+### Backend Sentry Integration
+
+**Initialization:**  
+
+Sentry is initialized in `Back-End/middleware/sentryMiddleware.ts`.
+
+**Error Capture:**  
+
+- Used in try/catch blocks in controllers and services.
+
+- Integrated into global error handlers and 404 handlers:
+
+  ```typescript
+
+  export const errorHandler = (err, req, res, next) => {
+
+    Sentry.captureException(err);
+
+    res.status(err.status || 500).json({
+
+      error: err.message || 'Internal Server Error',
+
+    });
+
+  };
+
+  ```
+
+**Performance:**  
+
+Backend request profiling is enabled for slow API diagnostics.
 ## CI/CD
 This section describes the current system setup, including testing, deployment, and containerization. It also outlines potential improvements to enhance security, consistency, and automation in the workflow.
 
