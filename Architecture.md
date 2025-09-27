@@ -29,7 +29,40 @@
    - Provides helper functions to apply these patterns for parsing transcript text.
 
 ## Backend
-### Store transcript data
+### Store Transcript/Acceptance Letter data
+
+#### Data Privacy Approach
+The application follows a **client-side processing, server-side timeline storage** model that prioritizes student privacy:
+
+**What is NOT stored on the server:**
+- Raw PDF files (transcripts, acceptance letters)
+- Extracted text content from PDFs  
+- Any personally identifiable information from documents
+- Original document metadata
+
+**What IS stored on the server:**
+- Final timeline structures only (planned course sequences)
+- Course codes organized by semester/year
+- Degree program associations
+- User-defined timeline names
+- Extended Credit Program flags
+
+#### Database Storage Structure
+Timeline data is stored across 5 normalized MySQL tables:
+- `AppUser`: User identification
+- `Degree`: Program information (SOEN, COMP, etc.)
+- `Timeline`: Timeline metadata (name, degree, ECP status)
+- `TimelineItems`: Individual semesters (Fall 2025, Winter 2026)
+- `TimelineItemXCourses`: Course assignments per semester
+
+#### Processing Flow
+1. **Upload Phase**: PDFs processed entirely in browser using PDF.js
+2. **Planning Phase**: Extracted data used to build interactive timeline
+3. **Storage Phase**: Only the final course arrangement sent to backend
+4. **Persistence**: Timeline structure stored in database, source documents discarded
+
+This approach ensures that sensitive academic documents never leave the student's device while still providing the benefits of saved, shareable academic plans.
+
 ### Timeline
 
 The timeline is essentially a planned sequence of courses a user will take to graduate.Tthe timeline is defined by the following entities/fields (user, degree, year, semester courses). The frontend will allow the user to create/update/delete a timeline then makes http request to the backend to store the timeline. The user can have multiple timelines.
