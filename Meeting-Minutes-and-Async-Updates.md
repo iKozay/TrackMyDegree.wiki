@@ -127,7 +127,7 @@ Attendance: Zeiad, Omar, Yassine, Abdelmalek, Anh Thien, Beaudelaire, Mohamed, S
 Absent: Jessica, Miskat
 Note taker: Anh Thien
 
-**Notes: **
+NOTES:
 - Team members discussed about what have been done during current sprint
   - CI/CD
   - Scraper
@@ -140,7 +140,7 @@ Note taker: Anh Thien
   - Considering to implement new features
 - Which features should be refactored
 
-**Action items:**
+ACTION ITEMS:
 - Set up database, credentials, project running in order to start refactoring the current project codebase.
 - Consider a feature should be worked on along with refactoring (consider between displaying what student is missing and produce sequence)
 - Starting to refactor current code
