@@ -112,6 +112,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Thien
+```
+What did I work on since the last update?
+- Documented and merged changes about Course Data for Back-End, Front-End, Course Data ([issue](https://github.com/iKozay/TrackMyDegree/issues/5)).
+What am I planning to work on next?
+- Set up project and looking into how to refactor current project.
+What blockers are impeding my progress?
+- None
+```
 ## Meeting 02 (2025-09-27)
 ```
 Attendance: Zeiad, Omar, Yassine, Abdelmalek, Anh Thien, Beaudelaire, Mohamed, Sadee, Ayaan
