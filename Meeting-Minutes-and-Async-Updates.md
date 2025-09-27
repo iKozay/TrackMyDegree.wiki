@@ -126,7 +126,8 @@ What blockers are impeding my progress?
 Attendance: Zeiad, Omar, Yassine, Abdelmalek, Anh Thien, Beaudelaire, Mohamed, Sadee, Ayaan
 Absent: Jessica, Miskat
 Note taker: Anh Thien
-Notes: 
+
+**Notes: **
 - Team members discussed about what have been done during current sprint
   - CI/CD
   - Scraper
@@ -138,7 +139,8 @@ Notes:
   - Refactoring the code 
   - Considering to implement new features
 - Which features should be refactored
-Action items:
+
+**Action items:**
 - Set up database, credentials, project running in order to start refactoring the current project codebase.
 - Consider a feature should be worked on along with refactoring (consider between displaying what student is missing and produce sequence)
 - Starting to refactor current code
