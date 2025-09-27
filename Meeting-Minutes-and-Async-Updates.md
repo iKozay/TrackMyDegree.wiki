@@ -103,6 +103,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Ayaan
+```
+What did I work on since the last update?
+- Going over the repo and trying to understand the architecture
+What am I planning to work on next?
+- Picking a project component and document my findings
+What blockers are impeding my progress?
+- None
+```
 ## Meeting 02 (2025-09-27)
 ```
 Attendance: <people’s names>
