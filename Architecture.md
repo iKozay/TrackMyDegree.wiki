@@ -200,9 +200,9 @@ Sentry is initialized in `Back-End/middleware/sentryMiddleware.ts`.
 
 **Error Capture:**  
 
-- Used in try/catch blocks in controllers and services.
+- Used in try/catch blocks in controllers and services to log handled errors.
 
-- Integrated into global error handlers and 404 handlers:
+- Integrated into global error handlers to log unhandled errors and routing errors:
 
   ```typescript
 
