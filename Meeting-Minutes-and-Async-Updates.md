@@ -72,6 +72,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Ayaan
+```
+What did I work on since the last update?
+- Went over last meeting notes and TrackMyDegree overview
+What am I planning to work on next?
+- Understanding the TrackMyDegree project and the repo
+What blockers are impeding my progress?
+- None
+```
 ## Async Written Updates (2025-09-26)
 - Zeiad
 ```
