@@ -31,6 +31,91 @@
 ## Backend
 ### Store transcript data
 ### Timeline
+
+The timeline is essentially a planned sequence of courses a user will take to graduate.Tthe timeline is defined by the following entities/fields (user, degree, year, semester courses). The frontend will allow the user to create/update/delete a timeline then makes http request to the backend to store the timeline. The user can have multiple timelines.
+
+## DB Tables: 
+
+This is an example on how data is stored in MySQL tables(AppUser, Degree, Timeline, TimelineItems, TimelineItemXCourses)
+      
+AppUser                                    
+
+| id | name  |           
+| -- | ----- |
+| u1 | Alice |
+
+Degree  
+
+| id | name  |           
+| -- | ----- |
+| d1 | SOEN  |
+
+Timeline 
+
+| id | user_id | name      | degree_id | isExtendedCredit | last_modified    |
+| -- | ------- | --------- | --------- | ---------------- | ---------------- |
+| t1 | u1      | Fall Plan | d1        | 0                | 2025-09-27 12:00 |
+
+TimelineItems  
+
+| id  | timeline_id | season | year |
+| --- | ----------- | ------ | ---- |
+| ti1 | t1          | fall   | 2025 |
+| ti2 | t1          | winter | 2026 |
+
+
+TimelineItemXCourses  
+
+| timeline_item_id | coursecode |
+| ---------------- | ---------- |
+| ti1              | SOEN490    |
+| ti1              | SOEN321    |
+| ti2              | COMP335    |
+| ti2              | ENG301     |
+
+The Database Schema for this particular functionality is good for now and it can be used for the present development phase. However we might change stuff as we develop.
+
+## API BACKEND: 
+
+The timeline API has 3 endpoints, save, delete, and get All the timelines of a particular user. Those endpoints are handled by 3 controllers, which access sql db and perform the operations.
+
+- Save endpoint: /timeline/save 
+
+Save is using POST request to perform 3 things ( create, update, and get) this is not a good API design. This code needs to be refactored to use appropriate http method for different crud operations. (The method is also super long)
+
+Another issue is frequent db access when inserting timeline data. Here is an example of that:
+
+```
+const uniqueCourses = Array.from(new Set(item.courses));
+for (const courseCode of uniqueCourses) {
+  await transaction
+    .request()
+    .input('timelineItemId', Database.msSQL.VarChar, timelineItemId)
+    .input('courseCode', Database.msSQL.VarChar, courseCode)
+    .query(
+      `INSERT INTO TimelineItemXCourses (timeline_item_id, coursecode) 
+       VALUES (@timelineItemId, @courseCode)`,
+    );
+}
+```
+We can use insert bulk instead.
+
+- delte endpoint: /timeline/delete 
+
+This endpoint is used to delete a timeline. Again, It's using post for delete! 
+
+- getAll endpoint: /timeline/getAll 
+
+This endpoint is used to retrieve all timelines of a particular user. Again, it;s using post instead of get! 
+
+## Improvements: 
+
+- API needs to improve  
+
+- Refactor functions (routes, controllers) 
+
+- Data base access needs to get reduced 
+
 ### Course information
 ### Scraping course Lists
 There are multiple instances of scraping scripts in the codebase. Their locations are [Scraping/Scrapers](https://github.com/iKozay/TrackMyDegree/tree/main/Scraping/Scrapers), [Back-End/course data/Scraping/Scrapers](https://github.com/iKozay/TrackMyDegree/tree/main/Back-End/course-data/Scraping/Scrapers), and [course-data/Scraping/Scrapers](https://github.com/iKozay/TrackMyDegree/tree/main/course%20data/Scraping/Scrapers). Although there are differences between the scripts, they all work in the same way. The first thing to note is that the scrips come in groups with one for each course type (COMP, SOEN, ELEC, etc...). Those scripts are all identical with the only difference being the URL of the page being scraped and the output file. This means that much of the code relating to the scrapers is very redundant.
