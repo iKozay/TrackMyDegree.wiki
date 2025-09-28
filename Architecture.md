@@ -172,6 +172,52 @@ TrackMyDegree uses two main methods for runtime logging and error reporting:
 - **Console Logging** for basic debugging and development
 - **Sentry** for advanced error tracking, crash reporting, and performance monitoring
 
+# Authentication System Documentation
+
+## Overview
+JWT-based authentication system supporting three user types (student, advisor, admin) with role-based access control.
+
+## Technology Stack
+- **Backend**: Node.js/TypeScript with express, Microsoft SQL Server
+- **Authentication**: JWT with encrypted session tokens
+- **Security**: bcryptjs, rate limiting, CORS, Sentry monitoring
+
+## Core Components
+- **Auth Controller**: Login, registration, password reset with OTP
+- **JWT Utils**: Token generation/verification, cookie config
+- **Session Utils**: AES-GCM encrypted tokens with device binding
+- **Middleware**: Auth verification, admin checks, rate limiting
+
+## Authentication Flow
+1. **Login**: Email/password → bcrypt verification → JWT + session token → HttpOnly cookie
+2. **Registration**: Input validation → password hashing → database insertion
+3. **Password Reset**: Email → 4-digit OTP (2min expiry) → email notification → reset
+4. **Session Refresh**: JWT verification → device validation → new tokens
+
+## Security Measures
+- **Passwords**: bcryptjs (10 salt rounds), no plain text storage
+- **JWT**: HttpOnly cookies, HTTPS-only in production, 1-hour expiry
+- **Sessions**: Device/IP binding, AES-GCM encryption, automatic refresh
+- **Rate Limiting**: 5 login/signup per minute, 5 forgot-password per 2min
+- **CORS**: Whitelist origins, credential support
+- **Monitoring**: Sentry error tracking, failed attempt logging
+
+## User Types
+```typescript
+enum UserType { STUDENT, ADVISOR, ADMIN }
+```
+
+## Key Improvements Needed
+- **Security**: 2FA, password policies, account lockout, email verification
+- **Performance**: Redis caching, bulk database operations
+- **UX**: Social login, password strength meter, remember me option
+
+## Configuration
+```env
+JWT_SECRET, JWT_ORG_ID, JWT_EXPIRY=1h, SESSION_ALGO=aes-256-gcm
+EMAIL_USER, EMAIL_PASSWORD, NODE_ENV
+```
+
 ### Frontend Sentry Integration
 
 **Initialization:**  
@@ -307,3 +353,4 @@ Areas for Improvement
    - Investigate why dependency manager was switched from `npm` to `yarn`
 9. Improve SQL entrypoint script:
    - Pass the password securely (e.g., via secrets)
+
