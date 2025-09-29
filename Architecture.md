@@ -175,16 +175,26 @@ TrackMyDegree uses two main methods for runtime logging and error reporting:
 # Course Data
 
 ## Overview
-JWT-based authentication system supporting three user types (student, advisor, admin) with role-based access control.
+- The course data folders (data, backend, frontend) serve as a centralized repo for storing and managing course-related data, including course's critical path, prerequisites, courses information. It contains parser and scraper scripts to access URLs containing course data, and retrieve these information for processing and using in later phases.
 
-## Course Data
-- **Overview**: 
-
-## Front-End
-- **Overview**: 
+## Course Data folder
+- The course data folder plays as a centralized database for storing course data. It contains files such as degree-regs/ that specified the courses required for specific degrees. At the moment, the course data contains only engineering majors at Concordia University.
+- Course data folder includes JSOB files which contain the processed data after scraping from course data URLs
+- This folder also includes the scripts for organizing and scraping data. This will be discussed in the improvements section.
 
 ## Back-End
-- **Overview**: 
+- This folder is responsible for scraping, processing, and preparing course data for use in the backend of the application.
+- It contains scrapers to extract information from Concordia University websites. It parsers raw HTML from websites to the project's repo and then scrapers will convert them into structured data like JSON. 
+
+## Front-End
+- This folder is used to store course data that is consumed by the front-end of the application
+- It also contains scrapers, parsers, course data as in course data folder and backend
+- In Front-End, only SOEN program's courses were extracted and displayed. This will be discussed in the improvements section.
+
+## Idea for Improvement
+- **Consolidate**: If possible, consolidate the scraping, parsing logic into one directory to avoid redundancy. Currently, parser, scrapers, data are stored in all course data folder, front-end, and back-end. This could cause confusion when it comes to fixing errors, debugging.
+- **Separation of concern**: Restructured course data, front-end, back-end, so that each will be responsible for one functionality.
+- **Clean Up**: Remove unused code section to simplify the project structure.
 
 # Authentication System Documentation
 
