@@ -172,6 +172,20 @@ TrackMyDegree uses two main methods for runtime logging and error reporting:
 - **Console Logging** for basic debugging and development
 - **Sentry** for advanced error tracking, crash reporting, and performance monitoring
 
+# Course Data
+
+## Overview
+JWT-based authentication system supporting three user types (student, advisor, admin) with role-based access control.
+
+## Course Data
+- **Overview**: 
+
+## Front-End
+- **Overview**: 
+
+## Back-End
+- **Overview**: 
+
 # Authentication System Documentation
 
 ## Overview
