@@ -121,6 +121,22 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+
+- Mohamed
+```
+What did I work on since the last update?
+- Documented the timeline routes (/save, /getAll, /delete) with current behavior and refactoring opportunities.
+- Reviewed Jest tests for timeline routes and noted inconsistencies (e.g., getAll returning message vs. error).
+- Added structured documentation for controller methods like removeUserTimeline with improvement notes.
+What am I planning to work on next?
+- Refactor timeline routes and controller to use consistent response objects and move DB logic into repository.
+- Update and align test cases with the refactored API contract.
+What blockers are impeding my progress?
+- Some tests pass in container but fail locally due to inconsistent handling of null vs. empty results.
+- Need clarity on expected API contract for getAll (should return message or error when no timelines found).
+```
+  
+
 ## Meeting 02 (2025-09-27)
 ```
 Attendance: Zeiad, Omar, Yassine, Abdelmalek, Anh Thien, Beaudelaire, Mohamed, Sadee, Ayaan
