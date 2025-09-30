@@ -165,7 +165,13 @@ The scripts work as follows:
 7. Creates a dictionary with all the data
 8. Saves the dictionary to a `.json` file
 
-The `.json` files and the scripts do not appear to be mentioned anywhere else in the code which seems to indicate that they were only used to initially populate the database as that is how the courses are accessed in the rest of the code.
+The `.json` files and the scripts do not appear to be mentioned anywhere else in the code which seems to indicate that they were only used to initially populate the database as that is how the courses are accessed in the rest of the code.      
+### Controllers      
+In TrackMyDegree, controllers serve as the primary layer that connects API routes with the database. Each controller focuses on a specific domain of the application: authentication, admin functionality, user management, course-to-pool mappings, and so on. This separation keeps responsibilities clear, making it easier to reason about changes or extend functionality without mixing unrelated logic. The controllers rely on the DBController to open and manage connections to the SQL Server database, ensuring a single, consistent access point for all database interactions.
+
+Controllers are also responsible for structuring the flow of data. They validate and transform incoming requests into well-defined queries, while responses are normalized into project-wide result codes such as DB_OPS. These codes standardize how success, failure, or specific error states are communicated back to the API layer. This design allows the routes to remain lightweight, only handling input/output, while the controllers encapsulate the actual business rules and database operations.
+
+Error handling and monitoring are tightly integrated within the controllers as well. Sentry is used to capture unexpected failures, while console logs provide runtime feedback during development. This ensures that both operational issues and unexpected runtime errors are captured. Finally, codebase is subject to some minor improvements.
 ## Database
 ## Logging
 TrackMyDegree uses two main methods for runtime logging and error reporting:
