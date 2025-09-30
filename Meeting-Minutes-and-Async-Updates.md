@@ -81,6 +81,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Sadee
+```
+What did I work on since the last update?
+- Went all around the website, located some dysfunctional components and noted some UI improvements
+What am I planning to work on next?
+- Document how the Controllers work in the backend and explain their behavior
+What blockers are impeding my progress?
+- None
+```
 ## Async Written Updates (2025-09-26)
 - Zeiad
 ```
@@ -134,6 +143,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - Some tests pass in container but fail locally due to inconsistent handling of null vs. empty results.
 - Need clarity on expected API contract for getAll (should return message or error when no timelines found).
+```
+- Sadee
+```
+What did I work on since the last update?
+- Annotated 8 of 17 Controllers in the Back-End, explained their purposes and functionality (PR #23)
+What am I planning to work on next?
+- Annotate the rest of the Controllers and document the entire functionality of Controllers in the Architecture under Wiki
+What blockers are impeding my progress?
+- None
 ```
   
 
