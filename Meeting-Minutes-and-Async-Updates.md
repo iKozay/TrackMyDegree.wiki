@@ -205,3 +205,16 @@ ACTION ITEMS:
 - Consider a feature should be worked on along with refactoring (consider between displaying what student is missing and produce sequence)
 - Starting to refactor current code
 ```
+## Async Written Updates (2025-09-29)
+- Zeiad
+```
+What did I work on since the last update?
+- Review PRs for documentation
+- Created user stories based on project proposal
+- Created user story for improving ci/cd (#31)
+What am I planning to work on next?
+- Create the individual tasks for ci/cd
+- Start tackling them one by one
+What blockers are impeding my progress?
+- None
+```
