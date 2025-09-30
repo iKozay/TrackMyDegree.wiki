@@ -90,6 +90,22 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Miskat
+```
+What did I work on since the last update?
+- Explored the codebase to understand its structure and functionality.
+- Ran the demo and observed how different components interact.
+- Started reviewing backend controllers to get a sense of current behavior.
+
+What am I planning to work on next?
+- Document the backend controllers in detail and explain their functionality.
+- Add comments and notes in the code to make it easier for the team to understand.
+- Update the Wiki with summaries of controller behaviors and usage.
+
+What blockers are impeding my progress?
+- None
+```
+
 ## Async Written Updates (2025-09-26)
 - Zeiad
 ```
@@ -153,7 +169,17 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
-  
+- Miskat
+```
+What did I work on since the last update?
+- Documented rest of the backend controllers with in-code comments explaining their purpose, inputs, outputs, and error handling.
+What am I planning to work on next?
+- Start updating GitHub Wiki pages to reflect the documented controllers with summaries and usage notes.
+- Verify that all annotations are consistent in style and format across all controllers.
+- Start updating GitHub Wiki pages to reflect the documented controllers with summaries and usage notes.
+What blockers are impeding my progress?
+- None
+```
 
 ## Meeting 02 (2025-09-27)
 ```
