@@ -218,6 +218,16 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Jessica
+```
+What did I work on since the last update?
+- Review PRs for documentation
+- Copied the Figma project to my account so we don't lose access
+What am I planning to work on next?
+- See with the rest of the team which task I can tackle next
+What blockers are impeding my progress?
+- None
+```
 # Iteration 2
 ## Async Written Updates (2025-10-01)
 ## Async Written Updates (2025-10-03)
