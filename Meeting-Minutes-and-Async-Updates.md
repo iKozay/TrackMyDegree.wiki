@@ -230,6 +230,16 @@ What blockers are impeding my progress?
 ```
 # Iteration 2
 ## Async Written Updates (2025-10-01)
+- Zeiad
+```
+What did I work on since the last update?
+- Integrated SonarQube in CI pipeline
+- Started researching domain name and hosting platform options for deployment
+What am I planning to work on next?
+- Once I finish research, I will share findings with rest of team and take decision during next meeting
+What blockers are impeding my progress?
+- None
+```
 ## Async Written Updates (2025-10-03)
 ## Meeting 03 (2025-10-04)
 ## Async Written Updates (2025-10-06)
