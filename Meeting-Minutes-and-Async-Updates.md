@@ -240,6 +240,28 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+## Short Meeting (2025-10-02)
+```
+Attendance: Zeiad, Yassine, Abdelmalek
+Absent: 
+Note taker: Zeiad
+Notes:
+- What are the current risks that need to be handled ASAP?
+  - Parsing transcript and acceptance letter is broken
+  - Course data is stale/old. Need to automate it
+  - Very High code complexity in frontend (especially timeline)
+- Course data (number of credits, pre/co-requisites, description)
+  - Need to update scrapers to: (1) update data periodically and (2) generalize parsing to adapt to all degrees
+  - Will keep the current db schema
+- Course schedule (course section, semester, number of seats from Concordia OpenData)
+  - Will keep it as is for now: pull data on demand. In the future, we may look into the benefits of caching schedule
+- Suggestion to move from MS SQL to MongoDB. Main argument points:
+  - Data is already in JSON
+  - Too many RAW sql queries in backend. Using an ORM/ODM (mongoose in this case) will significantly improve productivity, maintainability and performance
+  - We can use in parallel with a graph db (Neo4j for example). So MongoDB will store course data and neo4j will store course dependencies graph
+Action items:
+- Create a migration plan to move from MS SQL to MongoDB (+ maybe graph-based db). Present plan to the whole team for discussion on next meeting
+```
 ## Async Written Updates (2025-10-03)
 ## Meeting 03 (2025-10-04)
 ## Async Written Updates (2025-10-06)
