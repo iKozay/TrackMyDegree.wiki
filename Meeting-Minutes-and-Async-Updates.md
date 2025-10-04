@@ -228,6 +228,16 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Thien
+```
+What did I work on since the last update?
+- Review PRs from other team members
+- Research about the refactoring features 
+What am I planning to work on next?
+- Select a feature to start working on refactoring
+What blockers are impeding my progress?
+- None
+```
 # Iteration 2
 ## Async Written Updates (2025-10-01)
 - Zeiad
