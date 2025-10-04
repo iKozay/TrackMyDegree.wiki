@@ -301,7 +301,7 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - Db login issues after implementing the secrets - secrets are properly propagated to the Docker secrets and to the backend. I think it might be something with the init SQL script, but I'm having trouble pinpointing what is causing issues - I've reached out to Zeiad for help.
 ```
-## Meeting 03 (2025-09-27)
+## Meeting 03 (2025-10-04)
 ```
 Attendance: Abdelmalek Mouhamou, Anh Thien Nguyen, Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Omar Hammodan, Sadee Mohammad Shadman, Syed Ayaan Jilani, Yassine Ibhir, Zeiad Badawy
 Absent: Beaudelaire Tsoungui Nzodoumkouo
