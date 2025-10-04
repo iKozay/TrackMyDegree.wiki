@@ -238,6 +238,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Miskat
+```
+What did I work on since the last update?
+- Finished the commenting
+What am I planning to work on next?
+- understand rest of the comments by other teammates
+What blockers are impeding my progress?
+- None
+```
 # Iteration 2
 ## Async Written Updates (2025-10-01)
 - Zeiad
