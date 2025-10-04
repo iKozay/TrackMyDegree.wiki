@@ -301,7 +301,27 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - Db login issues after implementing the secrets - secrets are properly propagated to the Docker secrets and to the backend. I think it might be something with the init SQL script, but I'm having trouble pinpointing what is causing issues - I've reached out to Zeiad for help.
 ```
-## Meeting 03 (2025-10-04)
+## Meeting 03 (2025-09-27)
+```
+Attendance: Abdelmalek Mouhamou, Anh Thien Nguyen, Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Omar Hammodan, Sadee Mohammad Shadman, Syed Ayaan Jilani, Yassine Ibhir, Zeiad Badawy
+Absent: Beaudelaire Tsoungui Nzodoumkouo
+Note taker: Omar Hammodan
+Notes: 
+- Went over the risks of the project
+	- Parser doesn't work
+	- Course data was uploaded manually
+	- Front end is not optimized
+- Deployment options
+	- Server options
+	- Domain name
+- Possibly use a graph database to store degree requirements
+- How to update the database diagram
+
+Action items:
+- Load course data automatically
+- Eliminate as many risks as possible
+- Migrate the database from Microsoft SQL Server to MongoDB
+```
 ## Async Written Updates (2025-10-06)
 ## Async Written Updates (2025-10-08)
 ## Async Written Updates (2025-10-10)
