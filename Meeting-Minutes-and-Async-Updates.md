@@ -263,6 +263,16 @@ Action items:
 - Create a migration plan to move from MS SQL to MongoDB (+ maybe graph-based db). Present plan to the whole team for discussion on next meeting
 ```
 ## Async Written Updates (2025-10-03)
+- Zeiad
+```
+What did I work on since the last update?
+- Finished researching domain name and hosting platform options for deployment
+- Meeting yesterday with Yassine and Abdelmalek discussing design changes
+What am I planning to work on next?
+- Set the goals for this sprint and assign tasks to everyone
+What blockers are impeding my progress?
+- None
+```
 ## Meeting 03 (2025-10-04)
 ## Async Written Updates (2025-10-06)
 ## Async Written Updates (2025-10-08)
