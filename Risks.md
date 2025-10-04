@@ -1,1 +1,4 @@
-Describe in bullet points or max one paragraph the most significant risk to the project. Conclude this discussion with how you have attacked this risk first (link to code or stories to provide concrete evidence)
+What are the current risks that need to be handled ASAP?
+- Parsing transcript and acceptance letter is broken
+- Course data is stale/old. Need to automate it
+- Very High code complexity in frontend (especially timeline)
