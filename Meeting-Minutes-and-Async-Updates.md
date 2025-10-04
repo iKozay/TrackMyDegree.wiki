@@ -283,7 +283,7 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
--Jessica
+- Jessica
 ```
 What did I work on since the last update?
 - Started working on task 42: Implement Docker Secrets
