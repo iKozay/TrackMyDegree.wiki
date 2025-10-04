@@ -283,6 +283,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+-Jessica
+```
+What did I work on since the last update?
+- Started working on task 42: Implement Docker Secrets
+What am I planning to work on next?
+- Keep working on my current task
+What blockers are impeding my progress?
+- Db login issues after implementing the secrets - secrets are properly propagated to the Docker secrets and to the backend. I think it might be something with the init SQL script, but I'm having trouble pinpointing what is causing issues - I've reached out to Zeiad for help.
+```
 ## Meeting 03 (2025-10-04)
 ## Async Written Updates (2025-10-06)
 ## Async Written Updates (2025-10-08)
