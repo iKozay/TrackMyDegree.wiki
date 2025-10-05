@@ -104,8 +104,17 @@ What am I planning to work on next?
 
 What blockers are impeding my progress?
 - None
-```
 
+```
+- Yassine
+```
+What did I work on since the last update?
+- Set up the development project
+- Read  some parts of the code
+What am I planning to work on next?
+- Planning to document timeline functionality
+What blockers are impeding my progress?
+- None
 ## Async Written Updates (2025-09-26)
 - Zeiad
 ```
@@ -180,6 +189,16 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Yassine
+```
+What did I work on since the last update?
+- Document the timelline functionalities
+- Created issues for timeline refactoring
+- Started refactoring timelinePage (ongoing)
+What am I planning to work on next?
+- Continue working on refactoring!
+What blockers are impeding my progress?
+- None
 
 ## Meeting 02 (2025-09-27)
 ```
@@ -247,6 +266,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+
+- Yassine
+```
+What did I work on since the last update?
+-  Refactoring timelinePage (ongoing)
+What am I planning to work on next?
+- Improve code 
+What blockers are impeding my progress?
+- None
 # Iteration 2
 ## Async Written Updates (2025-10-01)
 - Zeiad
@@ -301,6 +329,17 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - Db login issues after implementing the secrets - secrets are properly propagated to the Docker secrets and to the backend. I think it might be something with the init SQL script, but I'm having trouble pinpointing what is causing issues - I've reached out to Zeiad for help.
 ```
+- Yassine
+```
+What did I work on since the last update?
+- Document existent API using swagger
+- Planning migrations
+- Discussing schema with members
+What am I planning to work on next?
+- finalized the schema with the members
+- start migration of controllers and db
+What blockers are impeding my progress?
+- None
 ## Meeting 03 (2025-10-04)
 ```
 Attendance: Abdelmalek Mouhamou, Anh Thien Nguyen, Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Omar Hammodan, Sadee Mohammad Shadman, Syed Ayaan Jilani, Yassine Ibhir, Zeiad Badawy
