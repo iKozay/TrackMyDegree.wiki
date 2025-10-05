@@ -1,3 +1,11 @@
-Create a table estimating your costs, eg cloud. If you get free compute, include this in a separate column.
+# TrackMyDegree Spending Overview
 
-If you spend any money, please keep your receipt as well as your visa statement showing that you paid for it. While there is no guarantee of being reimbursed, we will hopefully get around $200 per per project. Please keep receipts and credit card statements for purchases.
+This page provides an overview of the spending associated with the development of TrackMyDegree.
+
+# Spending Table
+| Category             | Item/Service               | Description                                 | Cost ($)          | Date Purchased |
+|----------------------|----------------------------|---------------------------------------------|-------------------|----------------|
+| Hosting              | OVHCloud VPS-2: 6vCPU, 12GB RAM, 100GB SSD    | VPS to deploy project                       | 120.87 (yearly)   | 2025-10-05     |
+
+# Total Spending
+Total Cost: $120.87
