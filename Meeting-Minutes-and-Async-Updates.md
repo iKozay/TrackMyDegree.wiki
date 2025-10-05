@@ -266,6 +266,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Ayaan
+```
+What did I work on since the last update?
+- Documenting Store Transcript Info and Upload Transcript/Acceptace Letter
+What am I planning to work on next?
+- Documenting Timeline (Frontend)
+What blockers are impeding my progress?
+- None
+```
 
 - Yassine
 ```
