@@ -1,16 +1,10 @@
-// Doc formated by AI
 
-// 🌐 FRONTEND → BACKEND API ENDPOINTS
-// ============================================================================
-// These are all the API routes used by the frontend to communicate with
-// the backend server. 
-// Each path is relative to `${process.env.REACT_APP_SERVER}`.
-//
-// Note: Some routes (like `/degree-reqs/...`) are static file requests.
-// ============================================================================
+# These are all the API routes used by the frontend to communicate with server.
+
 
     // --------------------------------------------------------------------------
-    // 🟢 Public API 
+    // 🟢 Public API  formated by AI.
+    //  Note: Some routes (like `/degree-reqs/...`) are static file requests.
     // --------------------------------------------------------------------------
     public: {
         feedback: '/feedback',
