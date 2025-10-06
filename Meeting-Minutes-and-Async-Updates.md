@@ -115,6 +115,16 @@ What am I planning to work on next?
 - Planning to document timeline functionality
 What blockers are impeding my progress?
 - None
+```
+- Abdelmalek
+```
+What did I work on since the last update?
+- Set up and run the project
+- Went through parts of the code
+What am I planning to work on next?
+- Try to understand the general picture of whats happening and at least some part of the code.
+What blockers are impeding my progress?
+- None
 ## Async Written Updates (2025-09-26)
 - Zeiad
 ```
@@ -189,6 +199,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Abdelmalek
+```
+What did I work on since the last update?
+- Decided to work on understanding the logging process
+What am I planning to work on next?
+- Document the logging
+What blockers are impeding my progress?
+- There are some parts of the logging process that i dont understand. I will ask for help in the next meeting.
+```
 - Yassine
 ```
 What did I work on since the last update?
@@ -199,7 +218,7 @@ What am I planning to work on next?
 - Continue working on refactoring!
 What blockers are impeding my progress?
 - None
-
+```
 ## Meeting 02 (2025-09-27)
 ```
 Attendance: Zeiad, Omar, Yassine, Abdelmalek, Anh Thien, Beaudelaire, Mohamed, Sadee, Ayaan
@@ -284,6 +303,18 @@ What am I planning to work on next?
 - Improve code 
 What blockers are impeding my progress?
 - None
+```
+- Abdelmalek
+```
+What did I work on since the last update?
+- Created issue for documenting the logging
+- Documented the logging functionality in the wiki page
+What am I planning to work on next?
+- Refactoring the upload acceptance page
+What blockers are impeding my progress?
+- None
+```
+
 # Iteration 2
 ## Async Written Updates (2025-10-01)
 - Zeiad
@@ -349,6 +380,17 @@ What am I planning to work on next?
 - start migration of controllers and db
 What blockers are impeding my progress?
 - None
+- Abdelmalek
+```
+What did I work on since the last update?
+- Tried understanding the code of the upload acceptance page.
+- Found out that this functionality is not working (it doesn't even work in the trackmydegree website).
+- Meeting yesterday with Yassine and Zied discussing design changes
+What am I planning to work on next?
+- Continue working on the upload acceptance page
+What blockers are impeding my progress?
+- None
+```
 ## Meeting 03 (2025-10-04)
 ```
 Attendance: Abdelmalek Mouhamou, Anh Thien Nguyen, Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Omar Hammodan, Sadee Mohammad Shadman, Syed Ayaan Jilani, Yassine Ibhir, Zeiad Badawy
