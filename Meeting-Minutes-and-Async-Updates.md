@@ -415,6 +415,17 @@ Action items:
 - Migrate the database from Microsoft SQL Server to MongoDB
 ```
 ## Async Written Updates (2025-10-06)
+- Zeiad
+```
+What did I work on since the last update?
+- Purchased VPS and updated Budget documentation page
+- Created MongoDB schema and set a plan for migration
+What am I planning to work on next?
+- Work on CI/CD tasks to finish them asap
+- Review db migration PRs if any
+What blockers are impeding my progress?
+- None
+```
 ## Async Written Updates (2025-10-08)
 ## Async Written Updates (2025-10-10)
 ## Meeting 04 (2025-10-11)
