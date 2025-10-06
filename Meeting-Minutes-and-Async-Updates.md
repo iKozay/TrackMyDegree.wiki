@@ -125,6 +125,7 @@ What am I planning to work on next?
 - Try to understand the general picture of whats happening and at least some part of the code.
 What blockers are impeding my progress?
 - None
+```
 ## Async Written Updates (2025-09-26)
 - Zeiad
 ```
@@ -380,6 +381,7 @@ What am I planning to work on next?
 - start migration of controllers and db
 What blockers are impeding my progress?
 - None
+```
 - Abdelmalek
 ```
 What did I work on since the last update?
