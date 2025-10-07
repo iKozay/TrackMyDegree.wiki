@@ -382,6 +382,16 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Thien
+```
+What did I work on since the last update?
+- Reviewed PRs from CI/CD related tickets.
+- Started working on configuring CI pipeline to publish docker image
+What am I planning to work on next?
+- Complete publishing Docker Image
+What blockers are impeding my progress?
+- None
+```
 - Abdelmalek
 ```
 What did I work on since the last update?
@@ -423,6 +433,15 @@ What did I work on since the last update?
 What am I planning to work on next?
 - Work on CI/CD tasks to finish them asap
 - Review db migration PRs if any
+What blockers are impeding my progress?
+- None
+```
+- Thien
+```
+What did I work on since the last update?
+- Configured CI pipeline to publish docker image to Github Container Registry
+What am I planning to work on next?
+- Improve CI pipeline to download built packages.
 What blockers are impeding my progress?
 - None
 ```
