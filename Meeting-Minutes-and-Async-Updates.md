@@ -455,6 +455,17 @@ What blockers are impeding my progress?
 - None
 ```
 ## Async Written Updates (2025-10-08)
+- Zeiad
+```
+What did I work on since the last update?
+- Started working on proxy and ssl setup (#40 and #44)
+- Did db migration for feedback controller
+What am I planning to work on next?
+- push changes for proxy and ssl setup (#40 and #44)
+- migrate DegreeXCPController.ts
+What blockers are impeding my progress?
+- None
+```
 ## Async Written Updates (2025-10-10)
 ## Meeting 04 (2025-10-11)
 ## Async Written Updates (2025-10-13)
