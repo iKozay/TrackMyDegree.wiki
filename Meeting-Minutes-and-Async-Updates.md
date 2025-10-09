@@ -466,6 +466,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Jessica
+```
+What did I work on since the last update?
+- Worked on setting up ESLint (#43) - it is now in PR
+What am I planning to work on next?
+- Will see if there are any other tasks that I can pick up in CI/CD; otherwise, might pick up the creation of personas.
+What blockers are impeding my progress?
+- None
+```
 ## Async Written Updates (2025-10-10)
 ## Meeting 04 (2025-10-11)
 ## Async Written Updates (2025-10-13)
