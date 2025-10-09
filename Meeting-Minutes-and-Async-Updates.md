@@ -475,6 +475,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Thien
+```
+What did I work on since the last update?
+- Worked on adding Watchtower to automatically pulling docker images from GHCR
+What am I planning to work on next?
+- I will work on Data Migration related tasks
+What blockers are impeding my progress?
+- None
+```
 ## Async Written Updates (2025-10-10)
 ## Meeting 04 (2025-10-11)
 ## Async Written Updates (2025-10-13)
