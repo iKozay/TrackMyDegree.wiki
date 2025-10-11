@@ -413,6 +413,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Ayaan
+```
+What did I work on since the last update?
+- Understand the scope and functioning of database migration
+What am I planning to work on next?
+- Start working on migrating Admin and AppUser controller 
+What blockers are impeding my progress?
+- None
+```
 ## Meeting 03 (2025-10-04)
 ```
 Attendance: Abdelmalek Mouhamou, Anh Thien Nguyen, Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Omar Hammodan, Sadee Mohammad Shadman, Syed Ayaan Jilani, Yassine Ibhir, Zeiad Badawy
