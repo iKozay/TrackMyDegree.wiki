@@ -485,5 +485,15 @@ What blockers are impeding my progress?
 - None
 ```
 ## Async Written Updates (2025-10-10)
+- Yassine
+```
+What did I work on since the last update?
+- coded requisite and courseXCP controllers for mongo. [pr](https://github.com/iKozay/TrackMyDegree/pull/88)
+- wrote tests
+What am I planning to work on next?
+- improve code when suggested
+- refactor timeline
+What blockers are impeding my progress?
+- None
 ## Meeting 04 (2025-10-11)
 ## Async Written Updates (2025-10-13)
