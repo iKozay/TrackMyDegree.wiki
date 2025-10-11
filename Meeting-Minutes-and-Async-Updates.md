@@ -488,7 +488,7 @@ What blockers are impeding my progress?
 - Yassine
 ```
 What did I work on since the last update?
-- coded requisite and courseXCP controllers for mongo.[#88](https://www.github.com/iKozay/TrackMyDegree/pull/88)
+- coded requisite and courseXCP controllers for mongo. (pr #88)
 - wrote tests
 What am I planning to work on next?
 - improve code when suggested
