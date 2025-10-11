@@ -556,3 +556,26 @@ What blockers are impeding my progress?
 ```
 ## Meeting 04 (2025-10-11)
 ## Async Written Updates (2025-10-13)
+```
+Attendance: Abdelmalek Mouhamou, Anh Thien Nguyen, Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Omar Hammodan, Sadee Mohammad Shadman, Syed Ayaan Jilani, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo
+Absent: None
+Note taker: Ayaan Jilani
+Notes: 
+- Progress update on DB migration
+	- PR's should be up by Sunday which is sprint deadline
+	- All the new controllers must have sufficient test coverage
+- Progress update on trancript and acceptance letter
+	- Testing the new fix with unoffical transcripts of team members
+- Plan for DB Migration Phase 2
+	- Refactor and optimize new controllers
+	- Remove redundant routes
+- Plan for Frontend refactoring
+	- Create and assign tasks
+	- Preferrably done within reading week holiday
+- Meeting with stakeholder on Oct 16
+
+Action items:
+- Give progress update to the stakeholder
+- Ask plan for release 1 (focus on refactoring or features) and additional feedback
+- Jump on to DB Migration Phase 2 and Frontend refactoring ASAP
+```
