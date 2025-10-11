@@ -545,5 +545,14 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Ayaan
+```
+What did I work on since the last update?
+- Write tests for new Admin and AppUser controllers
+What am I planning to work on next?
+- Publish PR both new controllers
+What blockers are impeding my progress?
+- None
+```
 ## Meeting 04 (2025-10-11)
 ## Async Written Updates (2025-10-13)
