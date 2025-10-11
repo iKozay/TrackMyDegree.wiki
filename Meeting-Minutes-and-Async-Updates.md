@@ -555,7 +555,6 @@ What blockers are impeding my progress?
 - None
 ```
 ## Meeting 04 (2025-10-11)
-## Async Written Updates (2025-10-13)
 ```
 Attendance: Abdelmalek Mouhamou, Anh Thien Nguyen, Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Omar Hammodan, Sadee Mohammad Shadman, Syed Ayaan Jilani, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo
 Absent: None
@@ -579,3 +578,4 @@ Action items:
 - Ask plan for release 1 (focus on refactoring or features) and additional feedback
 - Jump on to DB Migration Phase 2 and Frontend refactoring ASAP
 ```
+## Async Written Updates (2025-10-13)
