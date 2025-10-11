@@ -495,5 +495,15 @@ What am I planning to work on next?
 - refactor timeline
 What blockers are impeding my progress?
 - None
+```
+- Jessica
+```
+What did I work on since the last update?
+- Worked on migration of authController and wrote tests (task 55)
+What am I planning to work on next?
+- Will review my work and make a PR
+What blockers are impeding my progress?
+- None
+```
 ## Meeting 04 (2025-10-11)
 ## Async Written Updates (2025-10-13)
