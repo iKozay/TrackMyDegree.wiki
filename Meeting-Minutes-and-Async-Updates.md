@@ -334,7 +334,7 @@ What did I work on since the last update?
 - Documented Timeline (Frontend)
 - Published PR for documenting Upload Acceptance Letter/Transcript and Timeline 
 What am I planning to work on next?
-- Start working on database migration
+- Start working on other refactoring tasks
 What blockers are impeding my progress?
 - None
 ```
