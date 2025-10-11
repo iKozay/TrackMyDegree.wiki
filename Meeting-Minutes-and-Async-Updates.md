@@ -561,10 +561,10 @@ Absent: None
 Note taker: Ayaan Jilani
 Notes: 
 - Progress update on DB migration
-	- PR's should be up by Sunday which is sprint deadline
 	- All the new controllers must have sufficient test coverage
 - Progress update on trancript and acceptance letter
 	- Testing the new fix with unoffical transcripts of team members
+- All PR's for the above should be merged by Sunday which is sprint deadline
 - Plan for DB Migration Phase 2
 	- Refactor and optimize new controllers
 	- Remove redundant routes
