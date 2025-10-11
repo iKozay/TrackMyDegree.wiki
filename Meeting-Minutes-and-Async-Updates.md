@@ -328,6 +328,16 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Ayaan
+```
+What did I work on since the last update?
+- Documented Timeline (Frontend)
+- Published PR for documenting Upload Acceptance Letter/Transcript and Timeline 
+What am I planning to work on next?
+- Start working on database migration
+What blockers are impeding my progress?
+- None
+```
 ## Short Meeting (2025-10-02)
 ```
 Attendance: Zeiad, Yassine, Abdelmalek
