@@ -554,6 +554,17 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Thien
+```
+What did I work on since the last update?
+- Create exemption Controller for MongoDB
+- Write tests for this controller
+- Create a PR for the new changes
+What am I planning to work on next?
+- Take the tasks of writing Personas
+What blockers are impeding my progress?
+- None
+```
 ## Meeting 04 (2025-10-11)
 ```
 Attendance: Abdelmalek Mouhamou, Anh Thien Nguyen, Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Omar Hammodan, Sadee Mohammad Shadman, Syed Ayaan Jilani, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo
@@ -579,3 +590,13 @@ Action items:
 - Jump on to DB Migration Phase 2 and Frontend refactoring ASAP
 ```
 ## Async Written Updates (2025-10-13)
+- Thien
+```
+What did I work on since the last update?
+- Created personas
+- Review PRs
+What am I planning to work on next?
+- Will discuss with the team
+What blockers are impeding my progress?
+- None
+```
