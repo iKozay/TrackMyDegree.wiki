@@ -360,7 +360,7 @@ Notes:
 Action items:
 - Create a migration plan to move from MS SQL to MongoDB (+ maybe graph-based db). Present plan to the whole team for discussion on next meeting
 ```
-## Async Written Updates (2025-10-03)
+## Async Written Updates (2025-10-04)
 - Zeiad
 ```
 What did I work on since the last update?
@@ -421,6 +421,18 @@ What am I planning to work on next?
 - Start working on migrating Admin and AppUser controller 
 What blockers are impeding my progress?
 - None
+```
+- Miskat
+```
+What did I work on since the last update?
+- Attended sprint planning meeting; 
+- received database migration tasks for userDataController, sectionController, and coursepoolController.
+
+What am I planning to work on next?
+- Analyze existing SQL controllers and Mongoose models to understand migration requirements and patterns.
+
+What blockers are impeding my progress?
+- None currently.
 ```
 ## Meeting 03 (2025-10-04)
 ```
@@ -484,6 +496,22 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Miskat
+
+```
+What did I work on since the last update?
+- Analyzed migration requirements for all three controllers; 
+- implemented userDataController_mongo.ts with Timeline flattening and embedded data handling;
+
+What am I planning to work on next?
+- Resolve TypeScript type issues and module path resolution; 
+- verify userDataController tests pass.
+
+What blockers are impeding my progress?
+- Module resolution issues with @Util/DB_Ops path alias and TypeScript null type assertions for _id fields.
+
+```
+
 ## Async Written Updates (2025-10-08)
 - Zeiad
 ```
@@ -523,6 +551,22 @@ What am I planning to work on next?
 - Write test for both new controllers
 What blockers are impeding my progress?
 - None
+```
+
+- Miskat
+
+```
+What did I work on since the last update?
+- Fixed all userDataController issues
+- analyzed sectionController and determined no migration needed (external API only); 
+- implemented coursepoolController_mongo.ts with 19 test cases.
+
+What am I planning to work on next?
+- Resolve Mongoose DocumentArray type issues and schema validation conflicts in coursepoolController tests.
+
+What blockers are impeding my progress?
+- Mongoose schema validation conflicts (empty name requirement) and DocumentArray type issues with filter/pull methods.
+
 ```
 ## Async Written Updates (2025-10-10)
 - Yassine
@@ -565,6 +609,22 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Miskat
+
+```
+What did I work on since the last update?
+- Resolved all coursepoolController issues using splice() method 
+- completed 2 controller migrations
+- documented migration differences for PR comments.
+
+What am I planning to work on next?
+- Push branches, create PRs for code review; 
+
+What blockers are impeding my progress?
+- None currently.
+
+```
+
 ## Meeting 04 (2025-10-11)
 ```
 Attendance: Abdelmalek Mouhamou, Anh Thien Nguyen, Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Omar Hammodan, Sadee Mohammad Shadman, Syed Ayaan Jilani, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo
@@ -589,6 +649,8 @@ Action items:
 - Ask plan for release 1 (focus on refactoring or features) and additional feedback
 - Jump on to DB Migration Phase 2 and Frontend refactoring ASAP
 ```
+
+
 ## Async Written Updates (2025-10-13)
 - Thien
 ```
