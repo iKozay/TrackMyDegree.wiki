@@ -624,7 +624,16 @@ What blockers are impeding my progress?
 - None currently.
 
 ```
-
+- Zeiad
+```
+What did I work on since the last update?
+- push changes for proxy and ssl setup (#40 and #44)
+- migrate DegreeXCPController.ts
+What am I planning to work on next?
+- Review PRs for db migration and merge to main
+What blockers are impeding my progress?
+- None
+```
 ## Meeting 04 (2025-10-11)
 ```
 Attendance: Abdelmalek Mouhamou, Anh Thien Nguyen, Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Omar Hammodan, Sadee Mohammad Shadman, Syed Ayaan Jilani, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo
@@ -649,8 +658,6 @@ Action items:
 - Ask plan for release 1 (focus on refactoring or features) and additional feedback
 - Jump on to DB Migration Phase 2 and Frontend refactoring ASAP
 ```
-
-
 ## Async Written Updates (2025-10-13)
 - Thien
 ```
