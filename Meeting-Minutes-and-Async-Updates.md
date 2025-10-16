@@ -671,6 +671,15 @@ What blockers are impeding my progress?
 ```
 # Iteration 3
 ## Async Written Updates (2025-10-15)
+- Jessica
+```
+What did I work on since the last update?
+- Started working on task 106 Fix issues flagged by sonarqube, there are a lot of minor issues and about a dozen methods with high complexity that need to be broken down. This task will take some time, but almost all minor issues are fixed.
+What am I planning to work on next?
+- Breakdown highcomplexity methods and fix some other issues.
+What blockers are impeding my progress?
+- None
+```
 ## Async Written Updates (2025-10-17)
 ## Meeting 05 (2025-10-18)
 ## Async Written Updates (2025-10-20)
