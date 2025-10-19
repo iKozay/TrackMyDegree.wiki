@@ -669,6 +669,16 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+## Async Written Updates (2025-10-12)
+- Yassine
+```
+What did I work on since the last update?
+-  Refactoring timelinePage (ongoing)
+What am I planning to work on next?
+- Improve code 
+- Write tests
+What blockers are impeding my progress?
+- None
 # Iteration 3
 ## Async Written Updates (2025-10-15)
 - Jessica
@@ -682,6 +692,18 @@ What blockers are impeding my progress?
 ```
 ## Async Written Updates (2025-10-17)
 ## Meeting 05 (2025-10-18)
+
+## Async Written Updates (2025-10-19)
+- Yassine
+```
+What did I work on since the last update?
+-  Refactoring timelinePage 
+-  More tests (ongoing)
+What am I planning to work on next?
+- Improve code 
+- Write tests
+What blockers are impeding my progress?
+- None
 ## Async Written Updates (2025-10-20)
 ## Async Written Updates (2025-10-22)
 ## Async Written Updates (2025-10-24)
