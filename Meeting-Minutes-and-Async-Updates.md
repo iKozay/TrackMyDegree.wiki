@@ -679,6 +679,7 @@ What am I planning to work on next?
 - Write tests
 What blockers are impeding my progress?
 - None
+```
 # Iteration 3
 ## Async Written Updates (2025-10-15)
 - Jessica
@@ -704,8 +705,27 @@ What am I planning to work on next?
 - Write tests
 What blockers are impeding my progress?
 - None
+```
 ## Async Written Updates (2025-10-20)
 ## Async Written Updates (2025-10-22)
+- Jessica
+```
+What did I work on since the last update?
+- Finished task 106 Fix issues flagged by sonarqube.
+What am I planning to work on next?
+- Start working on task 112
+What blockers are impeding my progress?
+- None
+```
 ## Async Written Updates (2025-10-24)
+- Jessica
+```
+What did I work on since the last update?
+- Started working on task 112 - add tests for transcriptParser.
+What am I planning to work on next?
+- Will keep working on task 112.
+What blockers are impeding my progress?
+- None
+```
 ## Meeting 06 (2025-10-25)
 ## Async Written Updates (2025-10-27)
