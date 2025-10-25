@@ -728,4 +728,19 @@ What blockers are impeding my progress?
 - None
 ```
 ## Meeting 06 (2025-10-25)
+```
+Atendance: Ayaan, Zeiad, Jessica, Miskat, Anh Thien, Beaudelaire, Sadee, Abdelmalek
+Absent: Omar, Yassine, Mohamed
+Note taker: Anh Thien
+Notes: 
+- Discussed the key takeaways of team lead with Dr. Rigby
+  - First release documentations
+- Discussion with the stakeholders
+  - Plan for the first sprint: first feature 
+- Discussion the current individual progress
+- Make sure to improve based on Sonarqube
+- New UI designs: improvements
+- Direction for feature 1 from stakeholder
+```
+
 ## Async Written Updates (2025-10-27)
