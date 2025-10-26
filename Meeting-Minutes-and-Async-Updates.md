@@ -727,6 +727,15 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Omar
+```
+What did I work on since the last update?
+Added course scraping when requesting for degree requirements
+What am I planning to work on next?
+Add degree specific constraints and rules
+What blockers are impeding my progress?
+none
+```
 ## Meeting 06 (2025-10-25)
 ```
 Atendance: Ayaan, Zeiad, Jessica, Miskat, Anh Thien, Beaudelaire, Sadee, Abdelmalek
