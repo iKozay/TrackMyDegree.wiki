@@ -669,7 +669,10 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
-## Async Written Updates (2025-10-12)
+
+
+
+## Async Written Updates (2025-10-14)
 - Yassine
 ```
 What did I work on since the last update?
@@ -680,6 +683,21 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+- Miskat
+```
+What did I work on since the last update?
+- Reviewed project requirements and identified areas in AdminPage that required modular refactoring.
+- Analyzed component structure, responsibilities, and testing gaps.
+- Planned breakdown into separate UI components and hooks.
+
+What am I planning to work on next?
+- Begin refactoring AdminPage into smaller, reusable parts and define consistent hook patterns.
+
+What blockers are impeding my progress?
+- Some unclear naming conventions and coupling between state logic and UI components.
+
+```
+
 # Iteration 3
 ## Async Written Updates (2025-10-15)
 - Jessica
@@ -706,6 +724,20 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+
+- Miskat
+```
+What did I work on since the last update?
+- Completed refactor of AdminPage into modular components.
+- Implemented useBackupManager, useDatabaseTables, and useTableRecords hooks for better separation of logic.
+- Created BackupManagement, TablesList, and RecordsTable components for clearer UI hierarchy.
+
+What am I planning to work on next?
+- Write comprehensive test cases for all AdminPage hooks and components.
+
+What blockers are impeding my progress?
+- Minor issues with mock handling during hook testing and coverage configuration.
+```
 ## Async Written Updates (2025-10-20)
 ## Async Written Updates (2025-10-22)
 - Jessica
@@ -717,6 +749,20 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None
 ```
+
+- Miskat
+```
+What did I work on since the last update?
+- Finalized AdminPage refactor and validated functionality through unit tests.
+- Achieved full coverage for BackupManagement, TablesList, and RecordsTable.
+- Ensured proper prop validation and test isolation.
+
+What am I planning to work on next?
+- Begin analysis and refactoring of CourseListPage for improved maintainability.
+
+What blockers are impeding my progress?
+- SonarQube not properly detecting coverage despite successful Jest test execution.
+```
 ## Async Written Updates (2025-10-24)
 - Jessica
 ```
@@ -726,6 +772,19 @@ What am I planning to work on next?
 - Will keep working on task 112.
 What blockers are impeding my progress?
 - None
+```
+-Miskat
+```
+What did I work on since the last update?
+- Completed implementation of CourseListPage components and hooks.
+- Refactored page to use modular architecture and Framer Motion for transitions.
+- Added PropTypes for all components and resolved ESLint/SonarQube warnings.
+
+What am I planning to work on next?
+- Develop and run test cases for each hook and component to ensure high coverage.
+
+What blockers are impeding my progress?
+- Jest environment configuration needed adjustments for jsdom and fetch mocking.
 ```
 - Omar
 ```
@@ -753,3 +812,16 @@ Notes:
 ```
 
 ## Async Written Updates (2025-10-27)
+- Miskat
+```
+What did I work on since the last update?
+- Finalized tests for CourseListPage, achieving consistent coverage across all hooks and UI components.
+- Verified all pages render correctly and respond properly across desktop and mobile layouts.
+- Ensured full code review compliance and documentation updates.
+
+What am I planning to work on next?
+- Review integration with main branch and address any merge or coverage tracking issues.
+
+What blockers are impeding my progress?
+- None at the moment; awaiting team feedback for final merge.
+```
