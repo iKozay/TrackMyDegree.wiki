@@ -710,8 +710,6 @@ What blockers are impeding my progress?
 - None
 ```
 ## Async Written Updates (2025-10-17)
-## Meeting 05 (2025-10-18)
-
 ## Async Written Updates (2025-10-19)
 - Yassine
 ```
@@ -795,7 +793,7 @@ Add degree specific constraints and rules
 What blockers are impeding my progress?
 none
 ```
-## Meeting 06 (2025-10-25)
+## Meeting 05 (2025-10-25)
 ```
 Atendance: Ayaan, Zeiad, Jessica, Miskat, Anh Thien, Beaudelaire, Sadee, Abdelmalek
 Absent: Omar, Yassine, Mohamed
@@ -825,3 +823,27 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - None at the moment; awaiting team feedback for final merge.
 ```
+# Iteration 4
+## Async Written Updates (2025-10-27)
+## Async Written Updates (2025-10-29)
+## Async Written Updates (2025-10-31)
+## Meeting 06 (2025-11-01)
+```
+Attendance: <people’s names>
+Absent: <people’s names>
+Note taker: <rotate person>
+Notes: <bullet points>
+Action items: <bullet points on what you will do, ideally linked to issues>
+```
+## Async Written Updates (2025-11-03)
+## Async Written Updates (2025-11-05)
+## Async Written Updates (2025-11-07)
+## Meeting 07 (2025-11-08)
+```
+Attendance: <people’s names>
+Absent: <people’s names>
+Note taker: <rotate person>
+Notes: <bullet points>
+Action items: <bullet points on what you will do, ideally linked to issues>
+```
+## Async Written Updates (2025-11-10)
