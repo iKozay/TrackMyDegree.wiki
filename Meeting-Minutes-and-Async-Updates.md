@@ -829,11 +829,25 @@ What blockers are impeding my progress?
 ## Async Written Updates (2025-10-31)
 ## Meeting 06 (2025-11-01)
 ```
-Attendance: <people’s names>
-Absent: <people’s names>
-Note taker: <rotate person>
-Notes: <bullet points>
-Action items: <bullet points on what you will do, ideally linked to issues>
+Attendance: Abdelmalek Mouhamou, Anh Thien Nguyen, Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Omar Hammodan, Sadee Mohammad Shadman, Syed Ayaan Jilani, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo
+Absent: None
+Note taker: Ayaan Jilani
+Notes: 
+
+- Make release notes better
+- Review all the tasks that you worked to make sure to have Priority, Risk, Size, Estimate and Iteration defined properly
+- Try to finish MongoDB migration and get rid of SQL asap.
+- Finishing documentation in the wiki.
+- Questions and ideas
+  - Discuss the state of the project.
+  - State of the scraper, Acceptance letter, and Transcript
+  - make a new timeline data structure
+  - Discuss prototypes
+Action items:
+- Finaliza the migrations
+- Remove all the sql controllers
+- build a prototype for the new features
+- build a prototype for the timeline
 ```
 ## Async Written Updates (2025-11-03)
 ## Async Written Updates (2025-11-05)
