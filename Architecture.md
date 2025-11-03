@@ -1,4 +1,15 @@
 # New Architecture
+## Frontend
+## Backend
+### Middleware
+
+#### Error Handler
+The `errorHandler` middleware is responsible for centralizing error management. It intercepts errors occurring downstream of request processing, enabling consistent error responses. Instead of scattering error-handling logic throughout the codebase, the `errorHandler` middleware acts as a single point of control for logging errors and formatting responses.
+#### Rate Limiter
+The `rateLimiter` middleware controls the rate of incoming requests per user/IP. Uses Redis when available (memory fallback in tests) to support accurate distributed counting. It tracks request counts within a fixed time window, allowing only a specified maximum number of requests and returning an appropriate rate limit error when exceeded. 
+
+---
+
 # Old Architecture
 <img width="871" height="1131" alt="384757884-33882e54-da5f-4e20-aa02-e4de52b5222c" src="https://github.com/user-attachments/assets/6f97f9d1-4e96-48b2-a7c3-7d017fcf007e" />
 
