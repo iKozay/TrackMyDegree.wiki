@@ -1,12 +1,28 @@
 # New Architecture
 ## Frontend
 ## Backend
+### Controllers
+#### AdminController
+#### AuthController
+#### BaseMongoController
+#### DegreeController
+#### FeedbackController
+#### TimelineController
+#### UserController
+#### Redis Client
+The Redis client provides shared key–value storage (e.g., rate limiting). It auto‑connects from REDIS_URL (defaulting to the local service) and reports runtime errors to Sentry, giving a single observability point for all Redis-backed features.
+### Course Data
 ### Middleware
-
+#### Async Handler
+Utility wrapper for async route handlers that converts rejected promises into Express errors. Instead of adding try/catch in every route, we wrap handlers so thrown/rejected errors are forwarded to the global error handler.
+#### Auth Middleware
+Handles authentication for protected routes by validating the access token cookie, checking token/session integrity, and attaching user identity to the request for downstream use. An additional admin gate builds on this by verifying elevated privileges and blocking unauthorized access with clear HTTP status codes. This central layer ensures consistent authentication and role checks.
 #### Error Handler
 The `errorHandler` middleware is responsible for centralizing error management. It intercepts errors occurring downstream of request processing, enabling consistent error responses. Instead of scattering error-handling logic throughout the codebase, the `errorHandler` middleware acts as a single point of control for logging errors and formatting responses.
 #### Rate Limiter
-The `rateLimiter` middleware controls the rate of incoming requests per user/IP. Uses Redis when available (memory fallback in tests) to support accurate distributed counting. It tracks request counts within a fixed time window, allowing only a specified maximum number of requests and returning an appropriate rate limit error when exceeded. 
+The `rateLimiter` middleware controls the rate of incoming requests per user/IP. Uses Redis when available (memory fallback in tests) to support accurate distributed counting. It tracks request counts within a fixed time window, allowing only a specified maximum number of requests and returning an appropriate rate limit error when the limit is exceeded. 
+#### Timeline Validators
+Provide early request validation for timeline endpoints: ensure the required timeline data and identifying parameters are present before business logic runs. Keeps route handlers focused on core operations by rejecting malformed or incomplete requests up front with 400 responses.
 
 ---
 
