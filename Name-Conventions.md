@@ -2,6 +2,10 @@
 
 Keep names clear, consistent, and intention‑revealing. Prefer descriptive terms over abbreviations unless they are widely recognized (API, URL, HTML, ID).
 
+## Rationale
+
+Consistency makes code more searchable and easier to understand. When naming, ask: “Will someone new to the codebase immediately understand this purpose?”
+
 ## Quick Reference
 
 | Thing | Style | Example |
@@ -29,10 +33,6 @@ Keep names clear, consistent, and intention‑revealing. Prefer descriptive term
 | Test files (TS/JS) | Mirror component + `.test` | `DegreeTimeline.test.tsx` |
 | Test files (Python) | `test_*.py` | `test_degree_audit.py` |
 | Test function naming | should_verb_expected | `test_should_calculate_remaining_credits` |
-
-## Rationale
-
-Consistency makes code more searchable and easier to understand. When naming, ask: “Will someone new to the codebase immediately understand this purpose?”
 
 ## Extended Guidelines
 
