@@ -43,7 +43,14 @@ Consistency makes code more searchable and easier to understand. When naming, as
 ### JavaScript / TypeScript
 - Avoid single-letter variables except for conventional loop indices (`i`, `j`).
 - Event handlers: `handleX` (`handleSubmit`, `handleCourseAdd`).
-- Avoid redundant type hints in names (`courseListArray` → `courses`).
+- Functions: verb + noun (`calculateCredits`)
+- Booleans: `is/has/can/should/needs` (`isValid`)
+- Arrays: plural (`courses`); maps: `XById` / `idToX`
+- Types / interfaces / classes: PascalCase (no `I` prefix)
+- Enums / union members: choose ONE style (PascalCase or ALL_CAPS) and stay consistent
+- Constants: SCREAMING_SNAKE_CASE (`MAX_CREDITS_PER_TERM`)
+- Errors: PascalCase + `Error` (`InvalidCourseSequenceError`)
+- No type noise: `plan` not `planObj`; `courses` not `courseArray`
 
 ### React
 - One component per file unless trivial.
