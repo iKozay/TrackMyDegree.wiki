@@ -24,7 +24,7 @@ Update this whenever dependencies or infrastructure change.
 | moment                                    | Date formatting (legacy; evaluate modern alternative) |
 | web-vitals                                | Capture performance metrics for UX quality |
 
-## Back-End (Node.js / Express / TypeScript)
+## Back-End
 
 | Technology                                | Purpose |
 |-------------------------------------------|---------|
@@ -43,7 +43,7 @@ Update this whenever dependencies or infrastructure change.
 | axios                                     | Server-side outbound HTTP (if/when needed) |
 | @sentry/node + @sentry/profiling-node     | Error & performance monitoring |
 
-## Python Scraping (Course Data)
+## Python Scraping
 
 | Technology            | Purpose |
 |-----------------------|---------|
