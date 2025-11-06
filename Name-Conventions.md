@@ -1,4 +1,4 @@
-# Naming Conventions
+# Name Conventions
 
 Keep names clear, consistent, and intention‑revealing. Prefer descriptive terms over abbreviations unless they are widely recognized (API, URL, HTML, ID).
 
