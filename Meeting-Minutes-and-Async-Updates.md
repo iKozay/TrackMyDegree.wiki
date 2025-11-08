@@ -852,6 +852,20 @@ Action items:
 ## Async Written Updates (2025-11-03)
 ## Async Written Updates (2025-11-05)
 ## Async Written Updates (2025-11-07)
+-Jessica
+```
+What did I work on since the last update?
+- Worked on investigating and updating the middleware in the backend last week and updating documentation in the wiki (completed the task).
+- Worked on dedicated mail service; it is ready but waiting on task 140.
+- Worked on wiki documentation: Name Conventions and Infrastructure and Tools.
+
+What am I planning to work on next?
+- Finish my task for the mail service (143) whenever I'm unblocked.
+- Keep on updating wiki where needed.
+
+What blockers are impeding my progress?
+- Waiting for merge of task 140 so I can complete 143.
+```
 ## Meeting 07 (2025-11-08)
 ```
 Attendance: <people’s names>
