@@ -808,6 +808,19 @@ Notes:
 - New UI designs: improvements
 - Direction for feature 1 from stakeholder
 ```
+## Async Written Updates (2025-10-25)
+- Yassine
+```
+What did I work on since the last update?
+-  finished timeline refactoring
+-  finished testing
+- imporove code coverage
+What am I planning to work on next?
+- build a new timeline prototype 
+- design data structure for the timeline
+What blockers are impeding my progress?
+- None
+```
 
 ## Async Written Updates (2025-10-27)
 - Miskat
@@ -831,7 +844,7 @@ What blockers are impeding my progress?
 ```
 Attendance: Abdelmalek Mouhamou, Anh Thien Nguyen, Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Omar Hammodan, Sadee Mohammad Shadman, Syed Ayaan Jilani, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo
 Absent: None
-Note taker: Ayaan Jilani
+Note taker: Yassine Ibhir
 Notes: 
 
 - Make release notes better
@@ -848,7 +861,17 @@ Action items:
 - Remove all the sql controllers
 - build a prototype for the new features
 - build a prototype for the timeline
+- Yassine
 ```
+What did I work on since the last update?
+-  finished timeline refactoring
+-  finished testing
+- imporove code coverage
+What am I planning to work on next?
+- build a new timeline prototype 
+- design data structure for the timeline
+What blockers are impeding my progress?
+- No
 ## Async Written Updates (2025-11-03)
 ## Async Written Updates (2025-11-05)
 ## Async Written Updates (2025-11-07)
