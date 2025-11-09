@@ -891,10 +891,17 @@ What blockers are impeding my progress?
 ```
 ## Meeting 07 (2025-11-08)
 ```
-Attendance: <people’s names>
-Absent: <people’s names>
-Note taker: <rotate person>
-Notes: <bullet points>
-Action items: <bullet points on what you will do, ideally linked to issues>
+Attendance: , Anh Thien Nguyen, Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Sadee Mohammad Shadman, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo
+Absent: Abdelmalek Mouhamou, Omar Hammodan, Syed Ayaan Jilani (Due to exams)
+Note taker: Miskat Mahmud
+Notes:
+- Talked about release 1 presentation
+- planned for demo
+- plan for completing documentation (and assigned to team members different sections)
+- Deployment strategy
+- Discussion about Typescript vs Javascript (majority agreed on switching to Typescript)
+Action items:
+- Finish the documentation
+- merging The PR before release
 ```
 ## Async Written Updates (2025-11-10)
