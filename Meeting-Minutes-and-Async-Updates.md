@@ -861,7 +861,8 @@ Action items:
 - Remove all the sql controllers
 - build a prototype for the new features
 - build a prototype for the timeline
-- Yassine
+
+Yassine
 ```
 What did I work on since the last update?
 -  finished timeline refactoring
@@ -873,6 +874,17 @@ What am I planning to work on next?
 What blockers are impeding my progress?
 - No
 ## Async Written Updates (2025-11-03)
+- Miskat
+```
+What did I work on since the last update?
+- got assigned to work on feature 1
+
+What am I planning to work on next?
+- discussion with sadee for plan
+
+What blockers are impeding my progress?
+- none
+```
 ## Async Written Updates (2025-11-05)
 ## Async Written Updates (2025-11-07)
 -Jessica
@@ -888,6 +900,18 @@ What am I planning to work on next?
 
 What blockers are impeding my progress?
 - Waiting for merge of task 140 so I can complete 143.
+```
+
+-Miskat
+```
+What did I work on since the last update?
+- decided that sadee will work on implementation and i will do testing
+
+What am I planning to work on next?
+- Develop and run test cases 
+
+What blockers are impeding my progress?
+- waiting for sadee to finish implementation
 ```
 ## Meeting 07 (2025-11-08)
 ```
@@ -905,3 +929,15 @@ Action items:
 - merging The PR before release
 ```
 ## Async Written Updates (2025-11-10)
+-Miskat
+```
+What did I work on since the last update?
+- finished the tests
+- fix the sonarqube issues
+
+What am I planning to work on next?
+- waiting for PR to be reviewed
+
+What blockers are impeding my progress?
+- none
+```
