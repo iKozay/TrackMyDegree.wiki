@@ -8,3 +8,8 @@
 * [MIT License](https://github.com/iKozay/TrackMyDegree/blob/main/admin/2025/LICENSE)
 * [Stakeholder Responsibilities and Liability Limitation](https://github.com/iKozay/TrackMyDegree/blob/main/admin/2025/Stakeholder%20Responsibilities%20and%20Liability%20Limitation.pdf)
 
+---
+# Disclaimer
+TrackMyDegree is an independent academic planning tool intended only for supplementary guidance. It does not replace official university advising or documentation. The development team and contributors are not responsible for any legal, ethical, or academic consequences resulting from its use. Students should always verify academic decisions with official Concordia advisors and resources.
+
+
