@@ -65,7 +65,9 @@ The `rateLimiter` middleware controls the rate of incoming requests per user/IP.
 Provide early request validation for timeline endpoints: ensure the required timeline data and identifying parameters are present before business logic runs. Keeps route handlers focused on core operations by rejecting malformed or incomplete requests up front with 400 responses.
 ### Services
 #### Mail Service
+
 The MailService provides a dedicated email-sending solution for password resets, built with Nodemailer. In development, it uses Ethereal for safe, no-delivery testing with preview URLs; in production, it leverages Gmail via OAuth2 for secure, real-world email delivery. The OAuth2 integration uses a three-legged flow with automatic token refresh, requiring Google app credentials and tokens (client ID/secret, refresh/access tokens, and expiry). To deploy in production, set the following environment variables: `EMAIL_USER`, `SMTP_CLIENT_ID`, `SMTP_CLIENT_SECRET`, and `SMTP_REFRESH_TOKEN`. No environment variable needed for development, the mail service will use Ethereal automatically.
+
 ---
 
 # Old Architecture
