@@ -12,6 +12,46 @@
 #### Redis Client
 The Redis client provides shared key–value storage (e.g., rate limiting). It auto‑connects from REDIS_URL (defaulting to the local service) and reports runtime errors to Sentry, giving a single observability point for all Redis-backed features.
 ### Course Data
+Course data and degree requirements are still being gathered through scraping the Concordia website with some differences with the old method. Currently there are 3 python scripts that works together to get the requirements for any engineering degree. The server makes a request to the main python script. That same script returns a Json object will the necessary data. The object follows this format:
+```
+{
+   "degree": degree object,
+   "course_pool": [array of course pool objects],
+   "courses": [array of course objects]
+}
+```
+The three types of objects have the following format
+Degree:
+```
+{
+   "_id": string,
+   "name": string,
+   "totalCredits": integer,
+   "coursePools": [array of course pool ids],
+}
+```
+Course Pool:
+```
+{
+   "_id": string,
+   "name": string,
+   "creditsRequired": integer,
+   "courses": [array of course ids],
+}
+```
+Course:
+```
+{
+   "_id": string,
+   "title": string,
+   "credits": integer,
+   "description": string,
+   "offeredIN": [string],
+   "prerequisites": string,
+   "corequisites": string
+}
+```
+
 ### Middleware
 #### Async Handler
 Utility wrapper for async route handlers that converts rejected promises into Express errors. Instead of adding try/catch in every route, we wrap handlers so thrown/rejected errors are forwarded to the global error handler.
