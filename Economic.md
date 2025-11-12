@@ -1,7 +1,30 @@
-TrackMyDegree would make money through an annual institutional subscription paid by the university at the faculty level to start, with the option to expand campus-wide. The subscription would cover the core web app, ongoing updates, integrations, and support. For teams that need more, optional add-ons (such as a co-op approval workflow or advanced analytics) and a one-time onboarding fee for data import, rule setup, and training would be available. Pricing would be predictable year-over-year rather than metered per student action.
+# Economic
 
-The features directly create value. A degree audit (“what am I missing?”) and sequence generation would shorten back-and-forth with advisors, helping students plan correctly on the first try. Transfer/credit mapping would make more courses count immediately when students change programs, reducing time-to-degree. Real-time curriculum updates would prevent last-minute surprises when requirements change, while advisor views would surface prerequisites, constraints, and co-op rules at a glance—improving case throughput across routine advising. While these are some key features, there are many more that directly saves time and stress of users by automating day to day tasks, gives them a much smoother experience with a relaxed interface as well as lowers the possibility of errors, delayed or missed communication.
+TrackMyDegree would be funded by an annual institutional subscription at the faculty level (expandable campus-wide). The subscription would include the core web app, updates, integrations, and support, with optional add-ons (e.g., co-op approvals, analytics) and a one-time onboarding fee. Features like the timeline, degree audit (“what am I missing?”), sequence generation, transfer/credit mapping, and real-time curriculum updates would directly reduce advisor back-and-forth, lower mis-sequencing, and smooth program changes—saving time, reducing stress, and cutting errors for students and advisors alike.
 
-Impact would be measured each term using a baseline → post-adoption comparison: operational metrics (advisor time per routine plan, total cases handled, co-op approval turnaround), student outcomes (on-time graduation, term-to-term retention, repeats caused by prereq/sequence errors), and experience metrics (student/advisor satisfaction and active usage). The goal would be a clear, defensible ROI where saved staff hours and fewer delays to graduation outweigh the subscription and onboarding costs at the faculty scale and beyond.
+* **How we make money**
 
-On the cost side, our effort would center on cloud hosting, maintenance, security, and ongoing rule/degree updates. The institution would select the subscription scope (faculty or campus) and any add-ons, with a one-time onboarding to get started. Risks—such as data accuracy or adoption—would be addressed with registrar governance for rule changes, phased integrations, advisor training, and a “shadow mode” period where audits run in parallel before a full rollout.
+  * Annual faculty subscription (expandable campus-wide)
+  * Optional add-ons (co-op workflow, advanced analytics)
+  * One-time onboarding (data import, rule setup, training)
+  * Pricing would be predictable year-over-year (not per click/action)
+
+* **Features → immediate impact**
+
+  * **Degree audit & sequencing:** fewer advising loops; first-try correct plans
+  * **Transfer mapping:** more credits recognized when switching programs; faster completion
+  * **Real-time curriculum sync:** fewer surprises; fewer repeats/last-minute fixes
+  * **Advisor views:** prerequisites/constraints visible; higher case throughput
+  * **Overall:** less stress, fewer errors, smoother day-to-day tasks
+
+* **How we measure impact (each term)**
+
+  * **Operational:** advisor time per plan, total cases handled, co-op approval turnaround
+  * **Student outcomes:** on-time graduation, retention, repeats due to prereq/sequence errors
+  * **Experience:** student/advisor satisfaction, active usage
+
+* **Costs & guardrails**
+
+  * **Our effort:** cloud hosting, maintenance, security, ongoing rule/degree updates
+  * **Institution choices:** faculty vs. campus scope, add-ons, one-time onboarding
+  * **Risks & mitigations:** data accuracy (registrar governance), integration complexity (phased rollout), adoption (training + shadow mode)
