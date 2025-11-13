@@ -37,6 +37,6 @@ TrackMyDegree follows relevant educational data privacy standards and regulation
 ---
 
 **For questions or security concerns, contact:**  
-**Email:** [Insert School IT/Admin Contact]  
+**Email:** msaidi2@live.concordia.ca 
 
 © 2025 TrackMyDegree
