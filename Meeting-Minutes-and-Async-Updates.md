@@ -953,6 +953,7 @@ What blockers are impeding my progress?
 - none
 ```
 # Iteration 5
+**NOTE: Async Written Updates have been [moved](https://github.com/iKozay/TrackMyDegree/discussions/183) here.**
 ## Meeting 08 (2025-11-15)
 ## Meeting 09 (2025-11-22)
 # Iteration 6
