@@ -955,6 +955,24 @@ What blockers are impeding my progress?
 # Iteration 5
 **NOTE: Async Written Updates have been [moved](https://github.com/iKozay/TrackMyDegree/discussions/183) here.**
 ## Meeting 08 (2025-11-15)
+```
+Attendance: Anh Thien Nguyen, Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Abdelmalek Mouhamou, Omar Hammodan, Syed Ayaan Jilani , Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo
+Absent: Sadee Mohammad Shadman
+Note taker: Zeiad
+Notes:
+- Written updates are now done in Github Discussion instead of this wiki. Once a week every Wednesday
+- Sprint 5 plan:
+  - fix bugs in current deployment
+  - implement new UI for timeline and requirements page
+  - Add integeration, performance and stress testing
+- Sprint 6 plan:
+  - This sprint is 4 weeks long. We will use this sprint to start implementing Feature 2 (automatic unofficial audit) and Feature 3 (Co-op sequence compliance)
+- Assign everyone tasks for Sprint 5
+- Yassine demo his timeline prototype and new data structure used by the timeline page 
+Action items:
+- everyone creates github issues for their tasks and work on them
+- If you find any bugs, create a github issue for it under https://github.com/iKozay/TrackMyDegree/issues/179
+```
 ## Meeting 09 (2025-11-22)
 # Iteration 6
 ## Meeting 10 (2025-11-29)
