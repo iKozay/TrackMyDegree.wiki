@@ -71,7 +71,7 @@ Update this whenever dependencies or infrastructure change.
 | PyTest                      | Python scraper tests |
 | faker                       | Synthetic test data generation |
 | coverage / coverage-lcov    | Coverage reporting (JS/TS & Python) |
-| Test containers             | Containerized tests using ephemeral databases |
+| Testcontainers             | Containerized tests using ephemeral databases |
 
 ## Build & Developer Tooling
 
