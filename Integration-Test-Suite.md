@@ -1,0 +1,74 @@
+# Integration Test Suite
+The integration test suite uses Jest, Supertest, and Testcontainers for validation. The setup runs with a single command and provides diagnostics for data integrity across the different database models.
+## Running the Test Suite
+### Prerequisites
+To run the tests, install the backend dependencies by running:
+```bash
+cd Back-End
+npm install
+```
+The following (but is not limited to) will be installed
+  - Testcontainer
+  - Jest
+  - Supertest
+  - Mongoose
+
+### Start Test Suite
+```bash
+cd Back-End
+npm run test:integration
+```
+
+## High-Level Architecture of Test Suite
+  - Test runtime orchestrated by Jest with a dedicated integration config.
+  - Per-suite lifecycle:
+    - Global setup spins up MongoDB Testcontainer and initializes schemas.
+    - Global teardown ensures a clean shutdown to avoid orphaned containers. 
+  - Mock layer replaces non-core dependencies (Redis, ioredis, Sentry, BullMQ).
+  - Utilities split by concern (API client, validation, data generation, DB container, test app bootstrap).
+  - A single test app wrapper (testApp.js) provides a consistent server instance and authentication context.
+  - Collection and reporting of any validation failures across processed collections.
+
+<img width="1294" height="927" alt="image" src="https://github.com/user-attachments/assets/5caa3d57-26cd-47d8-9dfc-b6774aea1f43" />
+
+### Directory Structure
+```
+tests/integration/
+├── setup/
+│   ├── globalSetup.js          # Starts Testcontainer, initializes models
+│   ├── globalTeardown.js       # Cleans up container/resources
+│   └── mockSetup.js            # Stubs external services (Redis/Sentry/etc.)
+├── utils/
+│   ├── validation/
+│   │   ├── degreeValidator.js      # Domain-specific validation logic
+│   │   ├── validationHelpers.js    # Shared helpers for source/target field validation
+│   │   └── errorReporter.js        # Categorized error aggregation & formatting
+│   ├── database/
+│   │   ├── testContainer.js        # MongoDB 7 Testcontainer startup/config
+│   │   └── testAccounts.js         # Test admin user seeding (bcrypt auth)
+│   ├── api/
+│   │   └── apiClient.js            # Cookie-based authenticated HTTP client
+│   ├── data/
+│   │   ├── scraperData.js          # Scraper execution and temp file management
+│   │   └── seedTestHelpers.js      # Orchestrates validation + progress tracking
+│   └── app/
+│       └── testApp.js              # Wraps express/server init for tests
+└── seed-data.integration.test.js   # Integration test for seed data API endpoint
+```
+
+
+### Implemented Tests
+---
+#### `seed-data.integration.tests` validates:
+  - API Response: /admin/seed-data endpoint returns 200 status
+  - Degree Fields; Name and total credits match between scraped data and database
+  - Course Pool Existence: All course pools referenced by degrees exist in the database
+  - Course Pool Fields: Name and credits required match between scraped data and database
+  - Course Pool Arrays: Course arrays contain all expected course IDs
+  - Course Existence: All courses referenced by pools exist in database
+  - Reference Integrity: Degrees properly reference their course pools
+  - Data Completeness: All degrees, pools, and courses from scraped data are successfully seeded
+
+This test doesn't cover (for now, but is intended to be covered in a subsequent task):
+  - Co/Prerequisites are properly exported from scraper data to the database and exist in the courses document
+---
