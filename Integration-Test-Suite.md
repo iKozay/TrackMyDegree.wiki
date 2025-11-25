@@ -1,8 +1,9 @@
 # Integration Test Suite
 The integration test suite uses Jest, Supertest, and Testcontainers for validation. The setup runs with a single command and provides diagnostics for data integrity across the different database models.
 ## Running the Test Suite
+The test suite is currently isolated from the CI/CD pipeline, but can be run locally with the following steps.
 ### Prerequisites
-To run the tests, install the backend dependencies by running:
+1. Install the backend dependencies by running:
 ```bash
 cd Back-End
 npm install
@@ -12,6 +13,7 @@ The following (but is not limited to) will be installed
   - Jest
   - Supertest
   - Mongoose
+2. Docker must be available and running.
 
 ### Start Test Suite
 ```bash
