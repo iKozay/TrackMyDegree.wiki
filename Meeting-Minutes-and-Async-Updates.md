@@ -976,6 +976,23 @@ Action items:
 ## Meeting 09 (2025-11-22)
 # Iteration 6
 ## Meeting 10 (2025-11-29)
+```
+Attendance: Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Sadee Mohammad Shadman, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo, Abdelmalek Mouhamou, Omar Hammodan
+Absent: Anh Thien Nguyen, Syed Ayaan Jilani
+Note taker: Jessica Beauchemin
+Notes:
+- Went over sprint goals
+  - Frontend:
+    - Move current frontend to new UI
+    - Refactor components to use TypeScript instead of JavaScript
+  - Backend:
+    - Improve/fix issues with TranscriptParser and Scraper
+- Next meeting will be on December 13th at 14:00
+Action items:
+- Zeiad will investigate the issues with configuration with Concordia Server for prod
+- Schedule a meeting with stakeholder before end of year
+  -  Everyone: write down any questions/concerns for the stakeholder
+```
 ## Meeting 11 (2025-12-06)
 ## Meeting 12 (2025-12-13)
 ## Meeting 13 (2025-12-20)
