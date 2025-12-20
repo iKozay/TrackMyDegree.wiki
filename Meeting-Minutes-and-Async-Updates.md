@@ -996,6 +996,28 @@ Action items:
 ## Meeting 11 (2025-12-06)
 ## Meeting 12 (2025-12-13)
 ## Meeting 13 (2025-12-20)
+Attendance: Jessica Beauchemin, Mohamed Saidi, Sadee Mohammad Shadman, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo, Abdelmalek Mouhamou, Omar Hammodan, Anh Thien Nguyen
+Absent: Miskat Mahmud, Syed Ayaan Jilani
+Note taker: Anh Thien Nguyen
+Notes:
+- Discussion about Typescript and JavaScript 
+- Current issues with Time Line: need to pull from the backend, Timeline setup page does not work properly
+- Reset password functionality
+- Other low priority tasks will be discussed later
+- Get Users for testing the product
+- Features 2,3
+- Bugs
+
+Action items:
+- Decide to change to TS for only some necessary file
+- Need to work on Timeline file: pull from the backend
+- Work on Timeline setup page
+- Work on fixing reset password
+- Get users to try on Discord, Reddit, friends, family
+- Features 2,3: divide team to complete primarily core functionalities
+- Fixing bugs
+```
+
 ## Meeting 14 (2025-12-27)
 # Iteration 7
 # Iteration 8
