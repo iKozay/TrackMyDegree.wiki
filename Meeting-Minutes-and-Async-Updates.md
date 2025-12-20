@@ -973,9 +973,8 @@ Action items:
 - everyone creates github issues for their tasks and work on them
 - If you find any bugs, create a github issue for it under https://github.com/iKozay/TrackMyDegree/issues/179
 ```
-## Meeting 09 (2025-11-22)
 # Iteration 6
-## Meeting 10 (2025-11-29)
+## Meeting 9 (2025-11-29)
 ```
 Attendance: Jessica Beauchemin, Miskat Mahmud, Mohamed Saidi, Sadee Mohammad Shadman, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo, Abdelmalek Mouhamou, Omar Hammodan
 Absent: Anh Thien Nguyen, Syed Ayaan Jilani
@@ -993,7 +992,7 @@ Action items:
 - Schedule a meeting with stakeholder before end of year
   -  Everyone: write down any questions/concerns for the stakeholder
 ```
-## Meeting 11 (2025-12-16)
+## Meeting 10 (2025-12-16)
 ```
 Attendance: Jessica Beauchemin, Mohamed Saidi, Zeiad Badawy, Omar Hammodan, Anh Thien Nguyen
 Absent: Sadee Mohammad Shadman, Yassine Ibhir, Beaudelaire Tsoungui Nzodoumkouo, Abdelmalek Mouhamou
@@ -1012,7 +1011,7 @@ Action items:
 - Low priority task: Assess if Posthog is sufficient for our needs
 - Low priority task: Replace Sentry to give visibility to everyone because it only supports 1 user on the free plan
 ```
-## Meeting 12 (2025-12-20)
+## Meeting 11 (2025-12-20)
 ```
 Attendance: Jessica Beauchemin, Mohamed Saidi, Sadee Mohammad Shadman, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo, Abdelmalek Mouhamou, Omar Hammodan, Anh Thien Nguyen
 Absent: Miskat Mahmud, Syed Ayaan Jilani
@@ -1035,8 +1034,7 @@ Action items:
 - Features 2,3: divide team to complete primarily core functionalities
 - Fixing bugs
 ```
-
-## Meeting 14 (2025-12-27)
+## Meeting 12 (2025-12-27)
 # Iteration 7
 # Iteration 8
 # Iteration 9
