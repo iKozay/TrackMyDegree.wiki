@@ -993,9 +993,26 @@ Action items:
 - Schedule a meeting with stakeholder before end of year
   -  Everyone: write down any questions/concerns for the stakeholder
 ```
-## Meeting 11 (2025-12-06)
-## Meeting 12 (2025-12-13)
-## Meeting 13 (2025-12-20)
+## Meeting 11 (2025-12-16)
+```
+Attendance: Jessica Beauchemin, Mohamed Saidi, Zeiad Badawy, Omar Hammodan, Anh Thien Nguyen
+Absent: Sadee Mohammad Shadman, Yassine Ibhir, Beaudelaire Tsoungui Nzodoumkouo, Abdelmalek Mouhamou
+Note taker: Zeiad Badawy
+Notes:
+- Need to prioritize critical tasks
+- Advisor going on vacation until Feb
+- Get production server online
+- Need to get as many users as possible. We will post on Discord (ENCS Concordia) and Reddit and share with friends
+- Feedback mechanism is currently broken in staging. Needs to fix before pushing to prod
+- Breakdown Feature 2 and Feature 3 into tasks
+
+Action items:
+- Send email to advisor: Overview for Release 2 (Feature 2 and Feature 3) and ask her to give a point of contact with other advisors during her vacation
+- Get a running production deployment
+- Low priority task: Assess if Posthog is sufficient for our needs
+- Low priority task: Replace Sentry to give visibility to everyone because it only supports 1 user on the free plan
+```
+## Meeting 12 (2025-12-20)
 ```
 Attendance: Jessica Beauchemin, Mohamed Saidi, Sadee Mohammad Shadman, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo, Abdelmalek Mouhamou, Omar Hammodan, Anh Thien Nguyen
 Absent: Miskat Mahmud, Syed Ayaan Jilani
