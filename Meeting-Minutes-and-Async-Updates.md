@@ -996,6 +996,7 @@ Action items:
 ## Meeting 11 (2025-12-06)
 ## Meeting 12 (2025-12-13)
 ## Meeting 13 (2025-12-20)
+```
 Attendance: Jessica Beauchemin, Mohamed Saidi, Sadee Mohammad Shadman, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo, Abdelmalek Mouhamou, Omar Hammodan, Anh Thien Nguyen
 Absent: Miskat Mahmud, Syed Ayaan Jilani
 Note taker: Anh Thien Nguyen
