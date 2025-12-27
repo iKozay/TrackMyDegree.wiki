@@ -1035,6 +1035,30 @@ Action items:
 - Fixing bugs
 ```
 ## Meeting 12 (2025-12-27)
+
+Attendance: Jessica Beauchemin, Mohamed Saidi, Sadee Mohammad Shadman, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo, Abdelmalek Mouhamou, Omar Hammodan, Anh Thien Nguyen
+Absent: Miskat Mahmud, Syed Ayaan Jilani
+Note taker: Beaudelaire Tsoungui Nzodoumkouo
+
+Notes:
+- Discussion regarding the upcoming meeting on the 8th to review Feature 2 and Feature 3
+- Jessica noted that a technical representative more involved in development should attend to discuss these features
+- Request for all team members to contribute to Sprint 5 and Sprint 6 release notes, specifically adding summaries or retrospectives
+- Technical discussion on handling degree "options" (e.g., Option A vs. Option B in Building Engineering) within the same course pool
+- Decision to implement separate course pools for each option to simplify backend logic
+- The frontend will require a prompt/filter so users can select their specific degree option
+- Strategy for Timeline data: Focus on storing raw data in the database first before finalizing the result structure and logic
+- Mention of a missing course pool for Computer Engineering that needs to be added
+- Status update on Co-requisite and Pre-requisite work; code is written but not yet pushed to the main branch
+
+Action items:
+- All members: Add contributions to Sprint 5 and Sprint 6 release notes
+- Omar: Push ECP (Extended Credit Program) code to the main branch by Monday evening to support the audit feature
+- Omar: Add Computer Science degree data and fix the missing Computer Engineering pool
+- Jessica: Complete integration tests once the Pre-requisite/Co-requisite changes are pushed
+- Abdelmalek & Yassine: Coordinate on the database storage structure for Timeline data
+- Mohamed: Confirm which knowledgeable developers can attend the meeting on the 8th
+
 # Iteration 7
 # Iteration 8
 # Iteration 9
