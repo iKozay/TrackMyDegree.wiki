@@ -1036,6 +1036,7 @@ Action items:
 ```
 ## Meeting 12 (2025-12-27)
 
+```
 Attendance: Jessica Beauchemin, Mohamed Saidi, Sadee Mohammad Shadman, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo, Abdelmalek Mouhamou, Omar Hammodan, Anh Thien Nguyen
 Absent: Miskat Mahmud, Syed Ayaan Jilani
 Note taker: Beaudelaire Tsoungui Nzodoumkouo
@@ -1058,6 +1059,7 @@ Action items:
 - Jessica: Complete integration tests once the Pre-requisite/Co-requisite changes are pushed
 - Abdelmalek & Yassine: Coordinate on the database storage structure for Timeline data
 - Mohamed: Confirm which knowledgeable developers can attend the meeting on the 8th
+```
 
 # Iteration 7
 # Iteration 8
