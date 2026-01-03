@@ -1071,6 +1071,28 @@ Action items:
 - Abdelmalek & Yassine: Coordinate on the database storage structure for Timeline data
 - Mohamed: Confirm which knowledgeable developers can attend the meeting on the 8th
 ```
+## Meeting 13 (2026-01-03)
+
+```
+Attendance: Jessica Beauchemin, Mohamed Saidi, Sadee Mohammad Shadman, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo, Abdelmalek Mouhamou, Omar Hammodan, Anh Thien Nguyen
+Absent: Miskat Mahmud, Syed Ayaan Jilani
+Note taker: Sadee Mohammad Shadman 
+
+Notes:
+- Discussion regarding the plan for the upcoming two sprints, how to attend the deadlines and ensure all assigned tasks are understood by all assignees
+- Strategy for ensuring current features have been finalized to give enough time for usability testing data
+- Finalizing timeline page and some minor details and polishes
+- Update on current features' progress
+- Some points raised regarding scrapers, some suggestions added
+- Planning for the meeting with the professor, what to discuss and what points to raise
+
+Action items:
+- Finish assigned tasks for Sprint 7, especially finalizing the current feature developments
+- Finalize the timeline page and deploy to staging for production
+- Push at least an initial version for the features during Sprint 7 to be able to run them, fund bugs, test it fully and deploy to staging
+- Raise points to the professor regarding getting users to test released features, giving an update/demoing regarding the features on hand and features yet to be complete
+- Potentially sending an email to Gina Cody advisors regarding using our app and using the feedback feature to send us a feedback
+```
 
 # Iteration 7
 # Iteration 8
