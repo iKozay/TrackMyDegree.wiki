@@ -1011,6 +1011,17 @@ Action items:
 - Low priority task: Assess if Posthog is sufficient for our needs
 - Low priority task: Replace Sentry to give visibility to everyone because it only supports 1 user on the free plan
 ```
+### Typescript Frontend Scope
+```
+Attendance: Zeiad Badawy, Yassine Ibhir, Abdelmalek Mouhamou
+Note taker: Zeiad Badawy
+- We revisited the plan to rewrite the entire frontend in TypeScript.
+- Based on further discussions, we agreed to limit the rewrite to the Timeline page only, as the rest of the frontend is stable and would not benefit significantly from a full migration.
+- The current Timeline implementation handled ECP but not COOP. The ECP integration itself is partial — not all ECP courses are included, and those that are were added through hardcoded logic. This makes the feature inconsistent with the rest of the system and difficult to extend or maintain.
+- Even though we previously tried to decouple the original ~2000-line TimelinePage file into smaller components, the overall architecture remains non‑modular, making debugging and maintenance challenging.
+- Some functionality, such as the ECP-specific logic, is implemented through multiple scattered edge‑case conditions, which further limits extensibility.
+- Rewriting the Timeline page in TypeScript will improve state management and establish a more modular structure, enabling smoother integration of upcoming features.
+```
 ## Meeting 11 (2025-12-20)
 ```
 Attendance: Jessica Beauchemin, Mohamed Saidi, Sadee Mohammad Shadman, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo, Abdelmalek Mouhamou, Omar Hammodan, Anh Thien Nguyen
