@@ -1,5 +1,5 @@
 # Overview
-#30
+
 
 The Advisor Schedule Builder allows advisors to create and visualize sample course schedules in order to detect time conflicts and better guide students during academic planning.
 
