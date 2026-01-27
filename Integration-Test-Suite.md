@@ -5,8 +5,8 @@ The test suite is included in the CI/CD pipeline and can be run locally with the
 ### Prerequisites
 1. Install the backend dependencies by running:
 ```bash
-cd Back-End
-npm install
+cd Back-End/src
+npm i
 ```
 The following (but not limited to) will be installed
   - Testcontainer
