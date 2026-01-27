@@ -20,7 +20,7 @@
 #### Redis Client
 The Redis client provides shared key–value storage (e.g., rate limiting). It auto‑connects from REDIS_URL (defaulting to the local service) and reports runtime errors to Sentry, giving a single observability point for all Redis-backed features.
 ### Course Data
-Course data and degree requirements are still being gathered through scraping the Concordia website with some differences with the old method. Currently there are 3 python scripts that works together to get the requirements for any engineering degree. The server makes a request to the main python script. That same script returns a Json object will the necessary data. The object follows this format:
+Course data and degree requirements are still being gathered through scraping the Concordia website with some differences with the old method. Currently there are 6 python scripts that works together to get the requirements for any engineering degree. The server makes a request to the main python script. That same script returns a Json object will the necessary data. The object follows this format:
 ```
 {
    "degree": degree object,
