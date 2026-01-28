@@ -4,7 +4,7 @@
 ## Architecture and Engineering
 - [Architecture](https://github.com/iKozay/TrackMyDegree/wiki/Architecture)
 - [Infrastructure and Tools](https://github.com/iKozay/TrackMyDegree/wiki/Infrastructure-and-tools)
-- [https://github.com/iKozay/TrackMyDegree/wiki/API](https://github.com/iKozay/TrackMyDegree/wiki/API)
+- [API](https://github.com/iKozay/TrackMyDegree/wiki/API)
 
 ## Quality, Testing and Security
 - [Integration Test](https://github.com/iKozay/TrackMyDegree/wiki/Integration-Test-Suite)
