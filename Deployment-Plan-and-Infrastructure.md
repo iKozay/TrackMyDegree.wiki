@@ -105,9 +105,14 @@ Deploy the application to the public for use by Concordia students and advisors.
 ---
 
 
-#### Release 2 – TBD
-Details will be determined based on feedback from Release 1 and user testing. Implement other features.
+#### Release 2 – Public launch
+**Scope:**
+Deploy the application to the public for use by Concordia students and advisors. [TrackMyDegree](https://trackmydegree.ca/)
 
+**Objectives:**
+- Deploy a version with some UI improvements in user profile, timeline.
+- Deliver improved performance and stability.
+- Implement **Feature 2:** Unofficial degree audit, **save timeline** to keep track of changes, **improve data scraper** to provide accurate degree information
 ---
 ### Future Releases
 
