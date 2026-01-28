@@ -105,7 +105,7 @@ Deploy the application to the public for use by Concordia students and advisors.
 ---
 
 
-### Release 2 – Public launch
+### Release 2 – Public Launch
 **Scope:**
 Deploy the application to the public for use by Concordia students and advisors. [TrackMyDegree](https://trackmydegree.ca/)
 
