@@ -4,6 +4,7 @@
 ## Architecture and Engineering
 - [Architecture](https://github.com/iKozay/TrackMyDegree/wiki/Architecture)
 - [Infrastructure and Tools](https://github.com/iKozay/TrackMyDegree/wiki/Infrastructure-and-tools)
+- [https://github.com/iKozay/TrackMyDegree/wiki/API](https://github.com/iKozay/TrackMyDegree/wiki/API)
 
 ## Quality, Testing and Security
 - [Integration Test](https://github.com/iKozay/TrackMyDegree/wiki/Integration-Test-Suite)
@@ -24,3 +25,7 @@
 
 ## Delivery
 - [Deployment Plan and Infrastructure](https://github.com/iKozay/TrackMyDegree/wiki/Deployment-Plan-and-Infrastructure)
+
+## Design
+- [US 04 Design](https://github.com/iKozay/TrackMyDegree/wiki/%5BUS%E2%80%9004%5D-Advisor-Schedule-Builder-%E2%80%93-Implementation-Guide)
+- [Course Schedule Retrieval Design](https://github.com/iKozay/TrackMyDegree/wiki/Course-Schedule-Retrieval-%E2%80%93-Design-Overview-&-Improvements)
