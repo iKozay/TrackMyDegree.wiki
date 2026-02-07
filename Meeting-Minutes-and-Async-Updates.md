@@ -1093,7 +1093,24 @@ Action items:
 - Raise points to the professor regarding getting users to test released features, giving an update/demoing regarding the features on hand and features yet to be complete
 - Potentially sending an email to Gina Cody advisors regarding using our app and using the feedback feature to send us a feedback
 ```
+## Meeting 18 (2026-02-07)
 
+```
+Attendance:,, Sadee Mohammad Shadman, Yassine Ibhir, Zeiad Badawy, Beaudelaire Tsoungui Nzodoumkouo, Omar Hammodan, Anh Thien Nguyen, Syed Ayaan Jilani, Mohamed Saidi
+Absent: Jessica Beauchemin, Miskat Mahmud, Abdelmalek Mouhamou
+Note taker: Anh Thien Nguyen
+
+Notes:
+- Reviewing current PR
+- The goal of this week is to fix bugs based on users feedback
+- Prioritize list of bugs that are needed to fix first
+- Fetching data for course schedule
+
+Action items:
+- Most of PR is reviewed, need to review the new design of homepage
+- Fix bugs in Degree Audit feature
+- Need to fix fetching course schedule
+```
 # Iteration 7
 # Iteration 8
 # Iteration 9
