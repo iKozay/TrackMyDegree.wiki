@@ -5,6 +5,7 @@
 - [Architecture](https://github.com/iKozay/TrackMyDegree/wiki/Architecture)
 - [Infrastructure and Tools](https://github.com/iKozay/TrackMyDegree/wiki/Infrastructure-and-tools)
 - [API](https://github.com/iKozay/TrackMyDegree/wiki/API)
+- [Python Utils Architecture](https://github.com/iKozay/TrackMyDegree/wiki/Python-Utils-Architecture)
 
 ## Quality, Testing and Security
 - [Integration Test](https://github.com/iKozay/TrackMyDegree/wiki/Integration-Test-Suite)
