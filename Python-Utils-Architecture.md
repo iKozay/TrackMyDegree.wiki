@@ -1,5 +1,3 @@
-# Python Utils Wiki
-
 ## Purpose
 This page documents the Back-End Python utilities used to scrape Concordia data, parse transcripts, and support degree/audit workflows.
 
