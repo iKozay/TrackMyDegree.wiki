@@ -72,6 +72,9 @@ Update this whenever dependencies or infrastructure change.
 | faker                       | Synthetic test data generation |
 | coverage / coverage-lcov    | Coverage reporting (JS/TS & Python) |
 | Testcontainers             | Containerized tests using ephemeral databases |
+| k6                          | Performance testing (load generation) |
+| InfluxDB                    | Time-series database for storing k6 metrics |
+| Grafana                     | Visualization and monitoring dashboards |
 
 ## Build & Developer Tooling
 
