@@ -51,6 +51,7 @@ tests/integration/
 │   ├── api/
 │   │   └── apiClient.js            # Cookie-based authenticated HTTP client
 │   ├── data/
+│   │   ├── courseDataHelper.js     # Helpers to load and navigate course catalogue
 │   │   ├── scraperData.js          # Scraper execution and temp file management
 │   │   └── seedTestHelpers.js      # Orchestrates validation + progress tracking
 │   └── app/
@@ -72,7 +73,5 @@ tests/integration/
   - Course Existence: All courses referenced by pools exist in the database
   - Reference Integrity: Degrees properly reference their course pools
   - Data Completeness: All degrees, pools, and courses from scraped data are successfully seeded
-
-This test doesn't cover (for now, but is intended to be covered in a subsequent task):
-  - Co/Prerequisites are properly exported from scraper data to the database and exist in the courses document
+  - Co/Prerequisites: Course rules are properly exported to the database and exist in the courses document
 ---
