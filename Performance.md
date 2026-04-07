@@ -18,6 +18,16 @@ What is your plan for making your system performant?
 Performance testing is implemented using k6. Test metrics are stored in InfluxDB and visualized through Grafana dashboards for analysis and monitoring.
 ## Table of Contents
 
+- [Performance Plan](#performance-plan)
+- [Performance Tests](#performance-tests)
+- [File structure](#file-structure)
+- [Environment variables](#environment-variables)
+- [Load scenario](#load-scenario)
+- [Running the tests](#running-the-tests)
+  - [`k6-timeline.js` test flow](#k6-timelinejs-test-flow)
+  - [`k6-coop-validation.js` test flow](#k6-coop-validationjs-test-flow)
+  - [`k6-degree-audit.js` test flow](#k6-degree-auditjs-test-flow)
+  - [`k6-schedule.js` test flow](#k6-schedulejs-test-flow)
 - [How k6 works (general overview)](#how-k6-works-general-overview)
   - [Core concepts](#core-concepts)
   - [How load is defined](#how-load-is-defined)
@@ -32,143 +42,6 @@ Performance testing is implemented using k6. Test metrics are stored in InfluxDB
   - [410 during polling — expected or a problem?](#410-during-polling--expected-or-a-problem)
   - [Why Grafana panels may show "No Data"](#why-grafana-panels-may-show-no-data)
   - [The InfluxDB flush warning](#the-influxdb-flush-warning)
-- [File structure](#file-structure)
-- [Environment variables](#environment-variables)
-- [Load scenario](#load-scenario)
-- [Running the tests](#running-the-tests)
-  - [`k6-timeline.js` test flow](#k6-timelinejs-test-flow)
-  - [`k6-coop-validation.js` test flow](#k6-coop-validationjs-test-flow)
-## How k6 works (general overview)
-
-k6 is a load-testing tool that runs a JavaScript test file and executes a user flow **repeatedly** under a chosen load model. Each VU (virtual user) runs the same flow in parallel, looping through the `default` function without pause until the test duration ends.
-A single VU can generate a very high request rate; it will execute the requests as fast as the CPU and network allows without latency. 
-
-### Core concepts
-- **VUs (Virtual Users)**: parallel script runners that loop the `default` function as fast as possible unless you add `sleep()`; they are **not** equal to real people. Real users concurrently interact with the server whereas VUs are synchronized to hammer the server/endpoints constantly; each looping through the same iteration simultaneously for a set duration.
-  -  **If a test fails at X VUs, this does not mean the system can only support X real users** — a single VU with no sleep time can generate the same traffic as many real users browsing at human speed. Look at the HTTP request rate (RPS), not the VU count, to understand real-world capacity.
-- **Iteration**: one full execution of the script's `default` function by a single VU.
-- **Duration**: how long k6 keeps running the test. During that time, each VU loops the `default` function.
-- **Checks**: assertions you define (pass/fail counters), without automatically failing the run unless you call `fail()`.
-- **Thresholds**: pass/fail criteria for metrics (e.g., p(95) latency, error rate).
-
-### How load is defined
-You can define load either:
-- **From the CLI** (quick overrides): `k6 run --vus 20 --duration 1m script.js`
-- **In the script** via `export const options = { ... }` (repeatable defaults)
-
-When both are present, **CLI flags override script `options`**.
-
-### Why request counts can vary
-k6 reports total requests across all VUs and iterations. If your flow has retries, polling, conditional branches, or variable work per iteration, the total `http_reqs` and per-iteration request counts will vary.
-
----
-
-## k6 internal concepts — what Grafana shows and why
-
-This section explains k6 internals that directly affect what you see on the Grafana dashboard. Use it as a reference when a panel looks unexpected.
-
-### Iterations: complete vs. interrupted
-
-An iteration is one full execution of the `default` function. k6 distinguishes three outcomes:
-
-| Outcome | What happened | Counted in `iteration_success_rate`? |
-|---|---|---|
-| **Complete + success** | All steps passed | ✅ as 1 |
-| **Complete + failure** | A step failed, `fail()` or an error was returned | ✅ as 0 |
-| **Interrupted** | k6 killed the VU mid-flow (test ended, `gracefulStop` expired) | ❌ not counted at all |
-
-> **Why `iteration_success_rate` can read 100% even when you saw errors in the logs:**
-> Interrupted iterations are excluded from every rate metric. If the test time ran out while VUs were still polling, those runs are silently dropped. Only fully-completed iterations are counted.
-
-### `gracefulStop` and `gracefulRampDown`
-
-When the test duration ends, k6 does not kill VUs instantly. It gives each VU time to finish its current iteration:
-
-- **`gracefulStop`** (`30s` in this test): time the entire test waits after the scenario ends for any VU still mid-iteration to finish.
-- **`gracefulRampDown`** (`30s` in this test): same, but applied when ramping VUs down to 0 mid-scenario.
-
-If an iteration takes longer than these windows (e.g., polling for up to `POLL_MAX_SECONDS=60s` while the grace window is only `30s`), k6 forcibly terminates it. You will see:
-
-```
-N complete and M interrupted iterations
-```
-
-in the summary. Those `M` interrupted iterations do **not** appear in `iteration_success_rate` or any other rate metric — they are counted only in the raw `iterations` counter. This is why the dashboard may show all rates as healthy while the summary reports interruptions.
-
-**To reduce interruptions:** increase `gracefulStop`/`gracefulRampDown` to be at least as long as `POLL_MAX_SECONDS`, or lower `POLL_MAX_SECONDS` so iterations finish faster.
-
-### `http_req_failed` vs. custom failure rates
-
-k6 has a built-in metric `http_req_failed` which counts requests that k6 considers failed. By default this means any non-2xx response **unless** you set `expected_response: false` on the request.
-
-In this test, **all requests set `expected_response: false`** so that non-2xx responses can be handled explicitly (e.g., a `410` from the jobs endpoint is normal during polling). As a result:
-
-- `http_req_failed` will show a high percentage (often 20–70%+) — this is **expected and misleading on its own**. It counts every poll response that was not 2xx, including normal `410` returns.
-- The **custom rate metrics** (`upload_failed_rate`, `timeline_save_failed_rate`, etc.) are what actually measure real failures. Use those panels in Grafana, not `http_req_failed`.
-
-### `status=0` — what it means and why it appears
-
-When k6 logs a request with `status=0`, it means **no HTTP response was received at all**. This is a network-level failure, not an HTTP error code:
-
-| Cause | Typical error string |
-|---|---|
-| Request timeout (exceeded `POLL_REQUEST_TIMEOUT`) | `request timeout` |
-| Connection refused (backend not running) | `connection refused` |
-| DNS failure | `no such host` |
-
-In this test, `status=0` on poll requests is tracked via `poll_network_error_rate` and `poll_network_error_count`. A high `poll_network_error_rate` under load typically means the backend is overwhelmed and connections are timing out — it signals system stress, not a k6 configuration problem.
-
-### `p(95)` — what percentiles mean
-
-k6 thresholds and Grafana latency panels report values as percentiles:
-
-- **`p(95)<500ms`** means "95% of requests completed in under 500ms". The slowest 5% are excluded.
-- **`p(99)`** is stricter and captures more tail latency.
-- **`avg`** is less useful for latency analysis because a few very slow requests inflate it; prefer `p(95)` or `p(99)` for thresholds.
-
-> In Grafana, if a panel shows `p(95)=5s` for `GET /api/jobs/:jobId`, it means at least 5% of poll requests hit the `POLL_REQUEST_TIMEOUT` ceiling (5s) — the backend was not responding in time.
-
-### Job-deadline exceeded
-
-If k6 prints `job-deadline exceeded` in the terminal, it means a **k6-level** deadline was hit (the `gracefulStop` or scenario wall clock), **not** a BullMQ or backend job timeout. It is distinct from:
-
-| Event | Tracked by | Means |
-|---|---|---|
-| `job_timeout_rate` fires | k6 custom metric | `pollJobUntilDone` exhausted `POLL_MAX_SECONDS` without the backend job completing — a backend problem |
-| `poll_network_error_rate` fires | k6 custom metric | Individual poll requests received no HTTP response — a connectivity or overload problem |
-| `job-deadline exceeded` logged | k6 internal | k6 forcibly killed a VU because the test's wall clock ran out — a test configuration problem (increase `gracefulStop`) |
-
-### `410` during polling — expected or a problem?
-
-`410 Gone` on `GET /api/jobs/:jobId` has two meanings depending on timing:
-
-- **Early `410` (first poll attempt):** The job result already expired in Redis before polling started. This is a backend Redis TTL issue — the job completed too fast and the result was evicted before the client polled.
-- **Repeated `410`:** The job result expired while the client was still polling. Under high load, this can surface if Redis TTL is shorter than the queue processing time.
-
-Both are tracked in `poll_410_count` (counter on Grafana). They do **not** count as a job timeout — `job_timeout_rate` only fires when polling exhausted the full `POLL_MAX_SECONDS` without ever seeing `200 status=done`.
-
-### Why Grafana panels may show "No Data"
-
-| Cause | Fix |
-|---|---|
-| Test was run **without** `--out influxdb=...` | Always pass `--out influxdb=http://localhost:8086/k6` |
-| InfluxDB container is not running | `docker compose up -d` |
-| Time range in Grafana does not cover the test run | Set the Grafana time picker to the last 15 min or the exact window of the run |
-| The metric was never triggered (e.g., no deletes happened) | Expected — "No Data" is correct if the code path was never reached |
-
-### The InfluxDB flush warning
-
-```
-WARN: The flush operation took higher than the expected set push interval.
-```
-
-This means k6 is generating metrics faster than InfluxDB can ingest them. Under high VU counts (12+) or long runs, this can cause delayed or missing data points in Grafana. It does **not** affect the k6 terminal summary — only the Grafana visualisation. To reduce it:
-
-- Lower `PEAK_VUS` for local testing
-- Use a longer push interval: `--out "influxdb=http://localhost:8086/k6?pushInterval=5s&concurrentWrites=4"`
-- Keep InfluxDB and the backend on the same machine to reduce network overhead
-
----
 
 ## File structure
 
@@ -176,6 +49,8 @@ This means k6 is generating metrics faster than InfluxDB can ingest them. Under 
 Back-End/performance/
 ├── k6-timeline.js              # Entry point: timeline CRUD flow (options, setup, teardown, default)
 ├── k6-coop-validation.js       # Entry point: coop validation flow (options, setup, teardown, default)
+├── k6-degree-audit.js          # Entry point: degree audit flow (options, setup, teardown, default)
+├── k6-schedule.js              # Entry point: course schedule flow (GET /api/section/schedule)
 ├── config.js                   # Env vars, shared constants, PDF file map, getPdfForVU, pollJobUntilDone
 ├── metrics.js                  # All custom k6 metric declarations
 ├── users.js                    # createTestUser / deleteTestUser (setup/teardown)
@@ -184,7 +59,9 @@ Back-End/performance/
 ├── grafana/
 │   └── dashboards/
 │       ├── k6-timeline-dashboard.json        # Grafana dashboard for k6-timeline.js
-│       └── k6-coop-validation-dashboard.json # Grafana dashboard for k6-coop-validation.js
+│       ├── k6-coop-validation-dashboard.json # Grafana dashboard for k6-coop-validation.js
+│       ├── k6-degree-audit-dashboard.json    # Grafana dashboard for k6-degree-audit.js
+│       └── k6-schedule-dashboard.json        # Grafana dashboard for k6-schedule.js
 └── test-pdfs/
     ├── transcripts/
     │   ├── transcript-coop.pdf
@@ -205,19 +82,20 @@ Back-End/performance/
 > sized for local development (`BASE_URL=http://localhost:8000`, `BACKEND_PORT=8000`) and
 > match the values in `secrets/.env`, so no extra flags are needed for a standard local run.
 
-| Variable                | Default                 | Description                                              |
-|-------------------------|-------------------------|----------------------------------------------------------|
-| `BASE_URL`              | `http://localhost:8000` | Backend base URL                                         |
-| `TIMELINE_NAME_PREFIX`  | `k6-poc`                | Prefix for generated timeline names                      |
-| `PEAK_VUS`              | `6`                     | Number of VUs at peak load (use a multiple of 6 for even PDF coverage) |
-| `RAMP_DURATION`         | `1m`                    | Duration of each ramp-up and ramp-down stage             |
-| `STEADY_DURATION`       | `3m`                    | Duration of the steady peak load stage                   |
-| `POLL_MAX_SECONDS`      | `60`                    | Max seconds to poll a job before timeout                 |
-| `POLL_INTERVAL_SECONDS` | `1`                     | Seconds between poll attempts                            |
-| `POLL_REQUEST_TIMEOUT`  | `5s`                    | Per-request timeout for poll calls                       |
-| `DEBUG`                 | `0`                     | Set to `1` to enable verbose logging                     |
-| `DOC_TYPE`              | *(rotation)*            | Pin to `transcript` or `acceptance_letter` (see below)   |
-| `FILE_NAME`             | *(rotation)*            | Pin to a specific file prefix e.g. `transcript-coop`     |
+| Variable                | Default                 | Description                                                                                                 | Notes (based on 120 VU test data)                                                                                                                      |
+|-------------------------|-------------------------|-------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `BASE_URL`              | `http://localhost:8000` | Backend base URL                                                                                            | —                                                                                                                                                      |
+| `TIMELINE_NAME_PREFIX`  | `k6-poc`                | Prefix for generated timeline names                                                                         | —                                                                                                                                                      |
+| `PEAK_VUS`              | varies by script        | Number of VUs at peak load — see the [Running the tests](#running-the-tests) table for per-script defaults  | Local dev stack (single Redis, worker concurrency=2) sustains up to ~96 VUs before backlog builds. 120 VUs is the observed infrastructure ceiling.     |
+| `RAMP_DURATION`         | `1m`                    | Duration of each ramp-up and ramp-down stage                                                                | Sufficient at all tested load levels.                                                                                                                  |
+| `STEADY_DURATION`       | `3m`                    | Duration of the steady peak load stage                                                                      | Sufficient to observe stable-state behaviour at peak.                                                                                                  |
+| `POLL_MAX_SECONDS`      | `25`                    | Max seconds to poll a job before timeout                                                                    | At 120 VUs (clean Redis), `job_time_to_done_ms` p(95)=7.64s — 25s gives ~3× headroom so only genuinely stuck jobs trigger a timeout. |
+| `POLL_INTERVAL_SECONDS` | `3`                     | Seconds between poll attempts                                                                               | Avg job time at 120 VUs is ~5s. 3s means ~2 polls before the average job is ready; ≤8 attempts within POLL_MAX_SECONDS=25s. Reduced from 4s to shave one unnecessary wait cycle off p(95) jobs. |
+| `POLL_REQUEST_TIMEOUT`  | `10s`                   | Per-request timeout for each individual poll HTTP request                                                   | Increased from 5s — under sustained load Redis response latency spikes and 5s caused false poll_network_error hits (status=0). Observed max was 749ms at 120 VUs (clean Redis); 10s is a safety net only. |
+| `DEBUG`                 | `0`                     | Set to `1` to enable verbose logging                                                                        | —                                                                                                                                                      |
+| `DOC_TYPE`              | *(rotation)*            | Pin to `transcript` or `acceptance_letter` (see below)                                                      | —                                                                                                                                                      |
+| `FILE_NAME`             | *(rotation)*            | Pin to a specific file prefix e.g. `transcript-coop`                                                        | —                                                                                                                                                      |
+| `SCHEDULE_PAIRS`        | *(defaults)*            | Only applies to `k6-schedule.js`. CSV of `SUBJECT:CATALOG` pairs for schedule test e.g. `COMP:248,SOEN:490` | —                                                                                                                                                      |
 
 ---
 
@@ -417,3 +295,316 @@ Open the **"k6 Coop Validation Performance Test"** dashboard (`uid: k6-coop-vali
 | Job Processing | Retrieval Job Time p95/avg, Poll Attempts Per Retrieval Job p95/avg |
 | Endpoint Latency | p95 for `GET /api/timeline/:id`, `GET /api/jobs/:jobId`, `GET /api/coop/validate/:id` |
 | Poll Status Breakdown | Cumulative poll status counts, per-second stacked poll rate |
+
+---
+
+## `k6-degree-audit.js` test flow
+
+This script stress-tests all three degree audit endpoints in a single iteration. Unlike the coop validation flow which targets one endpoint, each iteration exercises three different audit routes back-to-back so their performance can be compared under the same load.
+
+Three timelines are created in `setup()` — one per transcript type (coop, ecp, regular) — and shared across all VUs. Each VU is **pinned to one transcript type for the full test duration**. This means all three transcript types are stressed **simultaneously** under load, not cycled through per iteration by a single VU.
+
+> **Note on `auditByUser` (step 5):** this route always resolves the most recently updated timeline for the shared `userId`, regardless of which timeline the VU was assigned. Under concurrent load, that will be whichever of the three timelines was last touched.
+
+### Why three audit routes?
+
+| Route | Input | What it does |
+|---|---|---|
+| `GET /api/audit/timeline/job/:jobId` | Redis cache `jobId` | Reads the cached timeline result from Redis and runs the audit inline — no DB reads |
+| `GET /api/audit/timeline/:timelineId` | MongoDB `_id` + `?userId=` | Fetches timeline + user + degree data from MongoDB, then runs the audit |
+| `GET /api/audit/user/:userId` | userId | Resolves the user's most recently updated timeline from MongoDB first, then follows the same path as above |
+
+Testing all three in the same iteration isolates what each route costs under the same conditions: Redis-only vs. MongoDB-backed, and whether the extra "find latest timeline" step in the user route adds meaningful latency.
+
+### Setup (runs once before all VUs)
+
+1. **Create test user** — `POST /api/users` → `userId`
+2. For each transcript type (coop, ecp, regular):
+   - **Upload PDF** — `POST /api/upload/file` → `jobId`
+   - **Poll upload job** — `GET /api/jobs/:jobId` until `status=done`
+   - **Save timeline** — `POST /api/timeline` with `userId` + `jobId` → `timelineId`
+
+All three `timelineIds` and the shared `userId` are passed to every VU via `data`.
+
+### Flow per iteration
+
+Each VU runs the following five steps against its pinned timeline:
+
+1. **Retrieve the assigned timeline**
+    - `GET /api/timeline/:id`
+    - Expected: triggers an async retrieval job, returns `202` with a `jobId`.
+
+2. **Poll for retrieval job completion**
+    - `GET /api/jobs/:jobId` (repeats until done or timeout)
+    - Expected: `200 status=done` once the timeline is in Redis cache.
+
+3. **Audit via jobId** — `GET /api/audit/timeline/job/:jobId`
+    - Reads the cached result from Redis and runs the audit inline.
+    - Fastest path — no DB reads.
+
+4. **Audit via timelineId** — `GET /api/audit/timeline/:timelineId?userId=`
+    - Fetches from MongoDB (timeline + user + degree data), then runs the audit.
+
+5. **Audit via userId** — `GET /api/audit/user/:userId`
+    - Resolves the most recently updated timeline for the user from MongoDB, then same path as step 4.
+
+Steps 3–5 always run regardless of each other's outcome — a failure in one does not skip the others, so latency samples are always collected for all three routes.
+
+### Teardown (runs once after all VUs)
+
+- **Delete all three timelines** — `DELETE /api/timeline/:id` (× 3)
+- **Delete test user** — `DELETE /api/users/:id`
+
+### What this stresses under load
+
+- **Redis cache read latency** (`audit/job` reads from the same cache slot the retrieval job wrote)
+- **MongoDB query performance** under concurrent audit requests (`audit/timeline` and `audit/user`)
+- **Audit computation throughput** (`generateDegreeAuditFromTimeline` and `generateDegreeAudit` run synchronously on each request)
+- **Varied input complexity** — all three transcript types (coop, ecp, regular) are audited simultaneously, exercising different course/semester configurations through the audit logic
+- **Poll infrastructure** (same BullMQ + Redis polling path as the other flows)
+
+### Custom metrics tracked
+
+**Trends (timing)**
+- `job_time_to_done_ms` — time from retrieval job accepted to `status=done` (p95 < 3s target)
+- `polls_per_job` — number of `GET /api/jobs/:jobId` poll attempts before the retrieval job completed
+
+**Rates (pass/fail thresholds)**
+- `iteration_success_rate` — rate of iterations where all five steps passed (> 95% target)
+- `audit_by_job_failed_rate` — rate of `GET /api/audit/timeline/job/:jobId` failures (< 1% target)
+- `audit_by_timeline_failed_rate` — rate of `GET /api/audit/timeline/:timelineId` failures (< 1% target)
+- `audit_by_user_failed_rate` — rate of `GET /api/audit/user/:userId` failures (< 1% target)
+- `poll_network_error_rate` — rate of poll attempts with no HTTP response (`status=0`) (< 5% target)
+- `job_timeout_rate` — rate of poll loops that exhausted `POLL_MAX_SECONDS` (< 5% target)
+
+**Counters (raw event counts, shared with other flows)**
+- `poll_200_count`, `poll_410_count`, `poll_404_count`, `poll_network_error_count`, `poll_timeout_count`, `poll_other_count`
+
+### Grafana dashboard
+
+Open the **"k6 Degree Audit Performance Test"** dashboard (`uid: k6-degree-audit`) in Grafana:
+
+| Section | Panels |
+|---|---|
+| Overview | Virtual Users, HTTP Requests Rate |
+| Health Rates | Iteration Success Rate, Audit by Job Failed Rate, Audit by Timeline Failed Rate, Audit by User Failed Rate, Poll Network Error Rate, Job Deadline Exceeded Rate |
+| Job Processing | Retrieval Job Time p95/avg, Poll Attempts Per Retrieval Job p95/avg |
+| Endpoint Latency | All routes overview (p95), then one panel each for Audit by Job / Timeline / User (p95 + avg) |
+| Poll Status Breakdown | Cumulative poll status counts, per-second stacked poll rate |
+
+---
+
+## `k6-schedule.js` test flow
+
+This script load-tests the course schedule endpoint. Unlike the other flows, it is **entirely stateless** — no setup, no teardown, no test users, no PDFs. Each iteration is a single `GET` request. This makes it the simplest flow to run and the most focused for measuring raw read throughput.
+
+### Why stateless matters
+
+The schedule endpoint reads directly from the database (or a cache layer) with no side effects. Because there is no shared state between VUs and no async job processing, the full concurrency of all VUs hits the endpoint simultaneously from the first iteration. This makes it an effective test for:
+
+- **Database read throughput** under concurrent load
+- **Response serialisation cost** for large result sets (courses with many sections)
+
+### Flow per iteration
+
+1. **Select a course pair** from `SCHEDULE_PAIRS` using a prime-offset rotation so consecutive VUs never hit the same course simultaneously:
+   ```
+   pairIdx = ((__VU - 1) * 3 + __ITER) % SCHEDULE_PAIRS.length
+   ```
+2. **Fetch the schedule**
+   - `GET /api/section/schedule?subject=SUBJECT&catalog=CATALOG`
+   - Tagged as `name: "GET /api/section/schedule"` for InfluxDB / Grafana.
+   - No `termCode` parameter — the backend returns all historical sections for the course; term filtering is the frontend's responsibility.
+
+3. **Run 1 check:**
+
+   | Check | Metric | What it catches |
+   |---|---|---|
+   | HTTP 200 | `schedule_http_failed_rate` | Backend errors, wrong routes, infra failures |
+
+4. **Record outcome** in `schedule_iteration_success_rate` and `schedule_failed_rate`.
+
+If the HTTP check fails, the failure is recorded against `schedule_http_failed_rate` and the aggregate `schedule_failed_rate`, and `schedule_iteration_success_rate` is marked 0.
+
+### Course fixture pairs
+
+The default set covers 6 distinct courses across 3 subjects. Rules for choosing pairs:
+
+1. Must be offered **every semester** (Summer, Fall, Winter) — no capstones or niche courses that only run once a year
+2. Spread across subjects to avoid hammering the same DB partition
+3. Mix of high-enrolment (large result sets) and mid-enrolment to exercise both the serialisation cost and the fast path
+
+| Subject | Catalog | Course | Notes |
+|---|---|---|---|
+| COMP | 248 | OBJ-ORIENTED PROGRAMMING I | High enrolment — large result set |
+| COMP | 346 | Operating Systems | High enrolment, every term |
+| COEN | 212 | Digital Systems Design I | Every term, cross-department |
+| SOEN | 287 | Web Programming | Every term, mixed sections |
+| ENGR | 201 | Engineering and Society | Every term, cross-faculty |
+| COMP | 472 | Artificial Intelligence | Upper year, every term |
+
+Override via env var:
+```bash
+k6 run -e SCHEDULE_PAIRS="COMP:248,SOEN:490,COMP:346" k6-schedule.js
+```
+
+### Custom metrics tracked
+
+**Rates (pass/fail thresholds)**
+- `schedule_iteration_success_rate` — rate of iterations where the HTTP 200 check passed (> 95% target). Schedule-specific — does **not** write to the shared `iteration_success_rate` used by the other three tests. This prevents contamination of the shared metric when tests run against the same InfluxDB instance.
+- `schedule_failed_rate` — aggregate failure rate: HTTP check failed (< 1% target)
+- `schedule_http_failed_rate` — rate of responses that were not HTTP 200 — 5xx from the backend or an infra failure (< 1% target)
+
+**Built-in**
+- `http_req_failed{name:GET /api/section/schedule}` — network-level failures, threshold filtered to this endpoint only (< 1% target)
+- `http_req_duration{name:GET /api/section/schedule}` — latency (p95 < 8000ms, p99 < 9000ms)
+
+
+### What this stresses under load
+
+- **Database read throughput** — 6 distinct courses rotate across VUs, maximizing cache-miss coverage
+- **Response serialization** — courses with many sections (COMP 248 can return 10–20 section objects) stress JSON marshalling under concurrency
+
+### Grafana dashboard
+
+Open the **"k6 Schedule Performance Test"** dashboard (`uid: k6-schedule`) in Grafana:
+
+| Section | Panels |
+|---|---|
+| Overview | Virtual Users, HTTP Requests Rate |
+| Health Rates | Iteration Success Rate, Schedule Failed Rate, HTTP Failed Rate |
+| Endpoint Latency | p95, p99, avg for `GET /api/section/schedule` |
+
+## How k6 works (general overview)
+
+k6 is a load-testing tool that runs a JavaScript test file and executes a user flow **repeatedly** under a chosen load model. Each VU (virtual user) runs the same flow in parallel, looping through the `default` function without pause until the test duration ends.
+A single VU can generate a very high request rate; it will execute the requests as fast as the CPU and network allows without latency. 
+
+### Core concepts
+- **VUs (Virtual Users)**: parallel script runners that loop the `default` function as fast as possible unless you add `sleep()`; they are **not** equal to real people. Real users concurrently interact with the server whereas VUs are synchronized to hammer the server/endpoints constantly; each looping through the same iteration simultaneously for a set duration.
+  -  **If a test fails at X VUs, this does not mean the system can only support X real users** — a single VU with no sleep time can generate the same traffic as many real users browsing at human speed. Look at the HTTP request rate (RPS), not the VU count, to understand real-world capacity.
+- **Iteration**: one full execution of the script's `default` function by a single VU.
+- **Duration**: how long k6 keeps running the test. During that time, each VU loops the `default` function.
+- **Checks**: assertions you define (pass/fail counters), without automatically failing the run unless you call `fail()`.
+- **Thresholds**: pass/fail criteria for metrics (e.g., p(95) latency, error rate).
+
+### How load is defined
+You can define load either:
+- **From the CLI** (quick overrides): `k6 run --vus 20 --duration 1m script.js`
+- **In the script** via `export const options = { ... }` (repeatable defaults)
+
+When both are present, **CLI flags override script `options`**.
+
+### Why request counts can vary
+k6 reports total requests across all VUs and iterations. If your flow has retries, polling, conditional branches, or variable work per iteration, the total `http_reqs` and per-iteration request counts will vary.
+
+---
+
+## k6 internal concepts — what Grafana shows and why
+
+This section explains k6 internals that directly affect what you see on the Grafana dashboard. Use it as a reference when a panel looks unexpected.
+
+### Iterations: complete vs. interrupted
+
+An iteration is one full execution of the `default` function. k6 distinguishes three outcomes:
+
+| Outcome | What happened | Counted in `iteration_success_rate`? |
+|---|---|---|
+| **Complete + success** | All steps passed | ✅ as 1 |
+| **Complete + failure** | A step failed, `fail()` or an error was returned | ✅ as 0 |
+| **Interrupted** | k6 killed the VU mid-flow (test ended, `gracefulStop` expired) | ❌ not counted at all |
+
+> **Why `iteration_success_rate` can read 100% even when you saw errors in the logs:**
+> Interrupted iterations are excluded from every rate metric. If the test time ran out while VUs were still polling, those runs are silently dropped. Only fully-completed iterations are counted.
+
+### `gracefulStop` and `gracefulRampDown`
+
+When the test duration ends, k6 does not kill VUs instantly. It gives each VU time to finish its current iteration:
+
+- **`gracefulStop`** (`30s` in this test): time the entire test waits after the scenario ends for any VU still mid-iteration to finish.
+- **`gracefulRampDown`** (`30s` in this test): same, but applied when ramping VUs down to 0 mid-scenario.
+
+If an iteration takes longer than these windows (e.g., polling for up to `POLL_MAX_SECONDS=25s` while the grace window is only `30s`), k6 forcibly terminates it. You will see:
+
+```
+N complete and M interrupted iterations
+```
+
+in the summary. Those `M` interrupted iterations do **not** appear in `iteration_success_rate` or any other rate metric — they are counted only in the raw `iterations` counter. This is why the dashboard may show all rates as healthy while the summary reports interruptions.
+
+**To reduce interruptions:** increase `gracefulStop`/`gracefulRampDown` to be at least as long as `POLL_MAX_SECONDS`, or lower `POLL_MAX_SECONDS` so iterations finish faster.
+
+### `http_req_failed` vs. custom failure rates
+
+k6 has a built-in metric `http_req_failed` which counts requests that k6 considers failed. By default this means any non-2xx response **unless** you set `expected_response: false` on the request.
+
+In the polling-based tests (`k6-timeline.js`, `k6-coop-validation.js`, `k6-degree-audit.js`), **all requests set `expected_response: false`** so that non-2xx responses can be handled explicitly (e.g., a `410` from the jobs endpoint is normal during polling). As a result:
+
+- `http_req_failed` will show a high percentage (often 20–70%+) — this is **expected and misleading on its own**. It counts every poll response that was not 2xx, including normal `410` returns.
+- The **custom rate metrics** (`upload_failed_rate`, `timeline_save_failed_rate`, etc.) are what actually measure real failures. Use those panels in Grafana, not `http_req_failed`.
+
+In `k6-schedule.js`, `expected_response` is left at its default (`true`), so `http_req_failed` correctly reflects only real HTTP errors for that test.
+
+### `status=0` — what it means and why it appears
+
+When k6 logs a request with `status=0`, it means **no HTTP response was received at all**. This is a network-level failure, not an HTTP error code:
+
+| Cause | Typical error string |
+|---|---|
+| Request timeout (exceeded `POLL_REQUEST_TIMEOUT`) | `request timeout` |
+| Connection refused (backend not running) | `connection refused` |
+| DNS failure | `no such host` |
+
+In this test, `status=0` on poll requests is tracked via `poll_network_error_rate` and `poll_network_error_count`. A high `poll_network_error_rate` under load typically means the backend is overwhelmed and connections are timing out — it signals system stress, not a k6 configuration problem.
+
+### `p(95)` — what percentiles mean
+
+k6 thresholds and Grafana latency panels report values as percentiles:
+
+- **`p(95)<500ms`** means "95% of requests completed in under 500ms". The slowest 5% are excluded.
+- **`p(99)`** is stricter and captures more tail latency.
+- **`avg`** is less useful for latency analysis because a few very slow requests inflate it; prefer `p(95)` or `p(99)` for thresholds.
+
+> In Grafana, if a panel shows `p(95)=5s` for `GET /api/jobs/:jobId`, it means at least 5% of poll requests hit the `POLL_REQUEST_TIMEOUT` ceiling (5s) — the backend was not responding in time.
+
+### Job-deadline exceeded
+
+If k6 prints `job-deadline exceeded` in the terminal, it means a **k6-level** deadline was hit (the `gracefulStop` or scenario wall clock), **not** a BullMQ or backend job timeout. It is distinct from:
+
+| Event | Tracked by | Means |
+|---|---|---|
+| `job_timeout_rate` fires | k6 custom metric | `pollJobUntilDone` exhausted `POLL_MAX_SECONDS` without the backend job completing — a backend problem |
+| `poll_network_error_rate` fires | k6 custom metric | Individual poll requests received no HTTP response — a connectivity or overload problem |
+| `job-deadline exceeded` logged | k6 internal | k6 forcibly killed a VU because the test's wall clock ran out — a test configuration problem (increase `gracefulStop`) |
+
+### `410` during polling — expected or a problem?
+
+`410 Gone` on `GET /api/jobs/:jobId` has two meanings depending on timing:
+
+- **Early `410` (first poll attempt):** The job result already expired in Redis before polling started. This is a backend Redis TTL issue — the job completed too fast and the result was evicted before the client polled.
+- **Repeated `410`:** The job result expired while the client was still polling. Under high load, this can surface if Redis TTL is shorter than the queue processing time.
+
+Both are tracked in `poll_410_count` (counter on Grafana). They do **not** count as a job timeout — `job_timeout_rate` only fires when polling exhausted the full `POLL_MAX_SECONDS` without ever seeing `200 status=done`.
+
+### Why Grafana panels may show "No Data"
+
+| Cause | Fix |
+|---|---|
+| Test was run **without** `--out influxdb=...` | Always pass `--out influxdb=http://localhost:8086/k6` |
+| InfluxDB container is not running | `docker compose up -d` |
+| Time range in Grafana does not cover the test run | Set the Grafana time picker to the last 15 min or the exact window of the run |
+| The metric was never triggered (e.g., no deletes happened) | Expected — "No Data" is correct if the code path was never reached |
+
+### The InfluxDB flush warning
+
+```
+WARN: The flush operation took higher than the expected set push interval.
+```
+
+This means k6 is generating metrics faster than InfluxDB can ingest them. Under high VU counts (12+) or long runs, this can cause delayed or missing data points in Grafana. It does **not** affect the k6 terminal summary — only the Grafana visualisation. To reduce it:
+
+- Lower `PEAK_VUS` for local testing
+- Use a longer push interval: `--out "influxdb=http://localhost:8086/k6?pushInterval=5s&concurrentWrites=4"`
+- Keep InfluxDB and the backend on the same machine to reduce network overhead
+
+---
