@@ -31,7 +31,9 @@ npm run test:integration
   - A single test app wrapper (testApp.js) provides a consistent server instance and authentication context.
   - Collection and reporting of any validation failures across processed collections.
 
-<img width="1438" height="647" alt="integration" src="https://github.com/user-attachments/assets/73551441-d2b7-4f3b-bd11-d0498c999150" />
+
+<img width="1131" height="1810" alt="integration_test_diagram" src="https://github.com/user-attachments/assets/bb801bf3-28e1-4a3b-b3bb-4b92410aa894" />
+
 
 ### Directory Structure
 ```
