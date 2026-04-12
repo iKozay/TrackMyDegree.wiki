@@ -1,5 +1,5 @@
 
-# These are all the API routes used by the frontend to communicate with server.
+# (OUTDATED) These are all the API routes used by the frontend to communicate with server.
 
 
     // --------------------------------------------------------------------------
