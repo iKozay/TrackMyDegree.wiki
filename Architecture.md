@@ -1,6 +1,7 @@
 # New Architecture
 ## Overall Architecture
-<img width="934" height="646" alt="image" src="https://github.com/user-attachments/assets/8540b1df-cb05-4cd5-9954-34e115226fed" />
+![System Design](https://github.com/user-attachments/assets/8c91856a-9eb7-475e-b827-1f9b4759749e)
+
 
 ## Domain Model
 <img width="951" height="478" alt="image" src="https://github.com/user-attachments/assets/31b8d2a9-c56b-4689-9f48-16e65b1bcfaa" />
