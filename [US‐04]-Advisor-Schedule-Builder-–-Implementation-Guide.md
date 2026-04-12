@@ -11,23 +11,19 @@ This feature focuses on schedule construction, conflict detection, and clear vis
 
 - Frontend – UI for selecting courses and displaying schedules
 
-- Backend API – Fetches course/section schedule data and validates conflicts
-
-- External API – Concordia Open Data (course schedules)
+- Backend API – Fetches course/section schedule data
 
 # High-Level Flow
 
 - Advisor opens the Schedule Builder page
 
-- Advisor selects courses and sections
+- Advisor selects courses
 
 - Frontend requests schedule data for selected courses
 
 - Backend fetches schedule information
 
-- Backend detects time conflicts
-
-- Frontend renders the schedule and highlights conflicts
+- Frontend renders the schedule and removes conflicts
 
 # Frontend Implementation
 ## Advisor Interface
@@ -47,16 +43,6 @@ This feature focuses on schedule construction, conflict detection, and clear vis
    - Weekly grid (Mon–Fri, time slots)
 
    - Color-coded course blocks
-
-## Conflict Visualization
-
-- Highlight overlapping course blocks
-
-- Display warnings such as:
-
-   - Time conflict detected between COMP 348 and SOEN 341
-
-- Allow advisors to adjust selections in real time
 
 # Backend Implementation
 - Schedule Data Retrieval
