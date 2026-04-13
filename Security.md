@@ -1,42 +1,33 @@
 # TrackMyDegree Security Plan
 
-**Last Updated:** 2025-11-12
+**Last Updated:** 2026-04-12
 
 ## Overview
-The security of **TrackMyDegree** is a top priority. This document outlines our strategies to protect user data, maintain system integrity, and ensure compliance with school and legal requirements.
+The security of **TrackMyDegree** is a top priority. This document outlines our strategies to protect user data and maintain system integrity.
 
 ## 1. Data Protection
-- **Encryption:** All sensitive user data, including personal and academic information, is encrypted at rest and in transit using industry-standard protocols (e.g., AES-256, TLS 1.2+).  
-- **Access Controls:** Only authorized personnel have access to backend systems and databases. Role-based access controls (RBAC) are enforced.  
-- **Data Minimization:** The app only collects data necessary for tracking academic progress.  
+- **Encryption in Transit:** All data is encrypted in transit using HTTPS.  
+- **Password Security:** Sensitive information such as passwords is securely hashed with salts.  
+- **Access Controls:** Strict access controls are enforced. Certain frontend pages and backend routes are restricted to **admin-only access**, while others are accessible to both admins and users based on authorization rules.  
+- **Data Limitation:** The application only stores data necessary for its core functionality and avoids unnecessary data collection.  
 
 ## 2. Authentication & Authorization
-- **Secure Logins:** Users authenticate via secure email and password. Passwords are hashed and salted.  
+- **Secure Logins:** Users authenticate using email and password.  
 - **Session Management:** Active sessions use secure tokens with expiration policies.  
-- **Multi-Factor Authentication (MFA):** Optional MFA is available for additional account security.  
+- **Authorization:** Role-based access ensures proper separation between admin and user privileges.  
 
 ## 3. Network and Application Security
-- **Firewall and Network Segmentation:** Servers are protected by firewalls and segmented to minimize attack surfaces.  
-- **Vulnerability Management:** Regular scans and patch management are conducted to address software vulnerabilities.  
-- **Input Validation:** All user inputs are validated to prevent injection attacks and other common exploits.  
+- **DDoS Protection:** Traffic is protected using Cloudflare to mitigate distributed denial-of-service (DDoS) attacks.  
+- **Vulnerability Scanning:** Automated security scanning is performed daily using CodeQL and Snyk to detect vulnerabilities in both code and dependencies.  
+- **Input Validation:** All user inputs are validated to prevent common attacks such as injection and malformed requests.  
 
 ## 4. Monitoring and Incident Response
-- **Activity Logging:** Key events and user activity are logged securely for auditing and anomaly detection.  
-- **Incident Response Plan:** A defined procedure is in place to respond to security incidents, including notification and mitigation.  
-- **Regular Security Reviews:** Periodic security assessments are conducted to ensure ongoing compliance and protection.  
-
-## 5. User Responsibility
-Users play a critical role in security:  
-- Protect login credentials and devices  
-- Report suspicious activity to app administrators  
-- Update the app regularly to receive the latest security patches  
-
-## 6. Compliance
-TrackMyDegree follows relevant educational data privacy standards and regulations to protect student information.  
+- **Error Monitoring:** Sentry is used for real-time error tracking and monitoring.  
+- **Incident Handling:** Detected issues are investigated and addressed promptly to maintain system reliability and security.  
 
 ---
 
 **For questions or security concerns, contact:**  
-**Email:** msaidi2@live.concordia.ca 
+**Email:** admin@trackmydegree.ca  
 
 © 2025 TrackMyDegree
