@@ -1,70 +1,105 @@
 # TrackMyDegree App  
 **User Consent and End-User License Agreement (EULA)**  
 
-**Effective Date:** [Insert Date]  
+**Effective Date:** 2025-10-10
 
 ## 1. Introduction
-Welcome to **TrackMyDegree**, an application developed to help students monitor their academic progress. By downloading, installing, or using this app, you agree to comply with this User Consent and EULA. If you do not agree, you must not use the app.  
+Welcome to **TrackMyDegree**, an application designed to help students track and plan their academic progress. By accessing or using this application, you agree to this User Consent and EULA. If you do not agree, you must not use the application.
 
 ## 2. User Consent
-By using TrackMyDegree, you consent to the collection, processing, and storage of your personal and academic information for the purposes of:  
+By using TrackMyDegree, you acknowledge and consent to the limited collection and use of data as described in this agreement.
 
-- Tracking academic progress, courses, and degree requirements  
-- Providing personalized notifications and progress summaries  
-- Improving app functionality and user experience  
+TrackMyDegree is designed to minimize data collection. Use of the application **does not require account creation**, and most features are available without providing personal information.
 
-We will **not** share your personal information with third parties without your explicit consent, except as required by law or school regulations.  
+## 3. Data Collection and Storage
 
-## 3. Data Collection
-The app may collect:  
+### 3.1 Personal Information
+We collect **only the following personal information**, and only if you choose to create an account:
+- Full name or username  
+- Email address  
 
-- **Personal Information:** Name, student ID, email address  
-- **Academic Information:** Courses enrolled, grades, credits completed  
-- **Device Information:** Operating system, device model, and app usage data  
+We do **not** collect sensitive personal data such as student ID or government identifiers.
 
-All data is stored securely and used solely for educational purposes within the scope of TrackMyDegree.  
+### 3.2 Academic Information
+Academic data (such as courses, grades, and degree progress) is:
+- **Only stored if you explicitly choose to save it**
+- Typically entered or imported by you (e.g., transcript data)
 
-## 4. License Grant
-TrackMyDegree grants you a **limited, non-exclusive, non-transferable license** to use the app for personal academic tracking. You may **not**:  
+You may use the application without saving any academic data.
 
-- Reverse engineer, decompile, or modify the app  
-- Use the app for commercial purposes  
-- Distribute or sublicense the app without prior written permission  
+### 3.3 Temporary Document Processing and Caching
+When you upload a document (such as a transcript or acceptance letter), the file is processed **temporarily** for the sole purpose of extracting academic information.
 
-## 5. User Responsibilities
-You agree to:  
+- The uploaded document is **automatically deleted** from our system immediately after processing is complete (i.e., once the timeline page finishes loading)  
+- We **do not retain the original document** after this step  
+- Only the **parsed output** (courses and associated grades) is temporarily stored  
 
-- Provide accurate and up-to-date information  
-- Protect your login credentials and account information  
-- Notify the school or app administrators of any unauthorized access  
+This parsed data is:
+- Stored in a **temporary cache**
+- Retained for up to **24 hours since the last update to the timeline**
+- Automatically **deleted after the cache expires**
 
-## 6. Privacy and Security
-We implement appropriate measures to safeguard your data. However, no system is completely secure. By using the app, you acknowledge and accept the minimal risk of data breaches.  
+This temporary storage exists solely to improve performance and user experience during active use.
 
-## 7. Termination
-Your license to use TrackMyDegree may be terminated if:  
+### 3.4 Optional Account Usage
+Creating an account is **completely optional**. It is only required if you want to:
+- Save your academic timeline  
+- Access your data across sessions or devices  
 
-- You violate any terms of this agreement  
-- The app is no longer supported or discontinued  
+### 3.5 Device and Usage Data
+We do **not intentionally collect identifiable device-level analytics**. Basic technical data (e.g., logs) may be generated for system operation and debugging but is not used to identify users.
 
-Upon termination, you must delete the app and any copies of its content from your devices.  
+### 3.6 Data Sharing
+We do **not sell, rent, or share your data with third parties**. Data may only be disclosed:
+- If required by law  
+- To protect the integrity and security of the application  
 
-## 8. Limitation of Liability
-TrackMyDegree and its developers are **not liable** for:  
+## 4. License and Open Source Notice
+TrackMyDegree is released under the **MIT License**.
 
-- Any loss of data, including grades or course information  
-- Indirect, incidental, or consequential damages arising from app use  
+This means:
+- You are free to use, copy, modify, and distribute the software in accordance with the MIT License terms  
+- The software is provided **"as is", without warranty of any kind**
 
-## 9. Amendments
-This agreement may be updated periodically. Users will be notified of changes within the app. Continued use constitutes acceptance of the updated terms.  
+This EULA does **not override** the MIT License but provides additional terms regarding acceptable use of the hosted application.
 
-## 10. Contact
-For questions regarding this EULA or privacy practices, contact:  
+## 5. Acceptable Use
+You agree not to:
+- Use the application for unlawful or harmful purposes  
+- Attempt to disrupt, exploit, or compromise the system  
+- Access data that does not belong to you  
 
-**Email:** msaidi2@live.concordia.ca  
+## 6. User Responsibilities
+You are responsible for:
+- Ensuring the accuracy of any data you enter  
+- Maintaining the confidentiality of your account credentials (if applicable)  
+
+## 7. Privacy and Security
+We take reasonable measures to protect your data. However, no system is completely secure. By using TrackMyDegree, you acknowledge and accept this risk.
+
+## 8. Termination
+We reserve the right to suspend or terminate access to the application if:
+- You violate this agreement  
+- The service is discontinued  
+
+You may stop using the application at any time.
+
+## 9. Limitation of Liability
+TrackMyDegree is provided **"as is"**. To the fullest extent permitted by law, the developers are not liable for:
+- Loss of academic data  
+- Errors in degree tracking or calculations  
+- Any indirect or consequential damages arising from use of the application  
+
+## 10. Amendments
+We may update this agreement from time to time. Continued use of the application after changes are posted constitutes acceptance of the updated terms.
+
+## 11. Contact
+For questions about this EULA or data practices, contact:
+
+**Email:** admin@trackmydegree.ca  
 
 ---
 
-**By using TrackMyDegree, you acknowledge that you have read, understood, and agreed to this User Consent and End-User License Agreement.**  
+**By using TrackMyDegree, you acknowledge that you have read, understood, and agreed to this User Consent and End-User License Agreement.**
 
 © 2025 TrackMyDegree
