@@ -85,3 +85,21 @@ Instead of raw API data:
 * Consistent field names and casing
 
 This reduces complexity in the frontend.
+
+## Implemented Solution
+
+To address the limitations of relying on Concordia’s live API, we implemented a local data serving approach.
+
+### Overview
+
+Instead of querying the Concordia API on every request, we download the full course schedule dataset and serve it locally from our backend.
+
+### How It Works
+
+* The Python Utils fetches the complete dataset from the Concordia API.
+
+* The dataset is stored locally as a CSV file and loaded into memory.
+
+* API requests from the frontend are handled entirely by our backend using this local dataset.
+
+* The dataset is refreshed periodically (e.g., once per day) to stay in sync.
