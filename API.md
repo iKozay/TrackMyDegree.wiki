@@ -102,12 +102,30 @@ User schema:
 
 Required fields: _id, email, name
 
-## Response Pattern Summary
+## Response Patterns
 
-Common success and error pattern:
+### Success Responses
+
 - 200/201 for successful retrieval or mutation
-- 400 for invalid inputs
-- 401/403 for authorization and role restrictions
-- 404 when entities are not found
-- 409 for conflict cases (for example duplicate credit form programId)
-- 500 for server-side failures
+
+
+### Error Responses
+
+All endpoints use a **centralized error handler**, ensuring a consistent response format.
+
+```json
+{
+  "success": false,
+  "error": "ErrorName",
+  "message": "Human-readable message",
+  "status": 400
+}
+```
+
+#### Status Codes
+- 400 → Invalid inputs
+- 401 → Unauthorized
+- 403 → Forbidden
+- 404 → Resource not found
+- 409 → Conflict (e.g., duplicate resource)
+- 500 → Server-side failure
